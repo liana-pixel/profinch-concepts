@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profinch — Corporate Deck · Concept A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070D; --bg-2:#090D18; --card:#0A0F1C;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --text:#F4F7FB; --text-2:#B3BDCC; --muted:#7C889B;
+  --blue:#1E7BC4; --red:#E0323C; --purple:#84308F;
+  --l-blue:#5DA9E9; --l-purple:#B06FD0; --l-red:#FF6B73;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#020306;font-family:var(--sans);color:var(--text);font-weight:300;-webkit-font-smoothing:antialiased}
+.deck{max-width:1280px;margin:0 auto;padding:72px 24px 120px;display:flex;flex-direction:column;gap:28px}
+.bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:8px;align-items:center;background:rgba(14,19,32,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:inset 0 0 0 1px var(--line-2);font-size:14px;color:var(--text-2)}
+.bar button{border:0;background:var(--blue);color:#fff;border-radius:999px;height:34px;padding:0 16px;font:inherit;font-weight:500;cursor:pointer}
+
+/* slide shell: 16:9, sized in container units (1cqw = 1% of slide width) */
+.slide{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--bg);border-radius:14px;isolation:isolate}
+/* film grain keeps the light soft and printed */
+.slide:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* one light per slide, cropped off an edge (brand rule) */
+.slide .light{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.in{position:absolute;inset:0;padding:5.4cqw 6cqw 5cqw}
+.foot{position:absolute;left:6cqw;right:6cqw;bottom:2.8cqw;display:flex;justify-content:space-between;align-items:center;font-size:.9cqw;color:var(--muted)}
+.foot img{height:1.5cqw;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.logo{filter:brightness(0) invert(1)}
+h1,h2,h3{font-weight:300;letter-spacing:-.04em;line-height:1.04;color:#fff}
+h1 b,h2 b,h3 b{font-weight:700}
+.t{font-size:4.4cqw;max-width:80cqw}
+.sub{font-size:1.5cqw;color:var(--text-2);margin-top:1.6cqw;max-width:46cqw;line-height:1.5}
+.kicker{font-size:1.15cqw;color:var(--muted);display:flex;align-items:center;gap:.8cqw;margin-bottom:2cqw}
+.kicker i{width:.7cqw;height:.7cqw;border-radius:50%;background:var(--c,var(--l-blue));box-shadow:0 0 0 .35cqw color-mix(in srgb,var(--c,var(--l-blue)) 22%,transparent)}
+canvas{display:block}
+
+/* 1 — cover */
+.cover .light{background:
+  radial-gradient(55% 75% at 100% 0%,rgba(30,123,196,.42),transparent 70%),
+  radial-gradient(45% 60% at 70% 105%,rgba(132,48,143,.5),transparent 70%),
+  radial-gradient(25% 35% at 95% 95%,rgba(224,50,60,.35),transparent 70%)}
+.cover .lines{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.cover .in{z-index:1;display:flex;flex-direction:column}
+.cover .logo{height:2.4cqw;width:auto;align-self:flex-start}
+.cover h1{font-size:7cqw;line-height:.98;margin-top:auto;max-width:9ch}
+.cover .svc{display:flex;gap:3cqw;margin-top:3cqw;margin-bottom:2cqw}
+.cover .svc span{font-size:1.25cqw;color:var(--text-2);max-width:24cqw;padding-top:1cqw;border-top:1px solid var(--line-2);position:relative;line-height:1.45}
+.cover .svc span:before{content:"";position:absolute;left:0;top:-1px;width:3cqw;height:2px;background:var(--c)}
+
+/* 2 — contents */
+.contents .light{background:radial-gradient(50% 70% at 0% 100%,rgba(132,48,143,.45),transparent 70%),radial-gradient(35% 45% at 100% 0%,rgba(30,123,196,.25),transparent 70%)}
+.contents .in{display:grid;grid-template-columns:1fr 1.3fr;gap:5cqw}
+.contents h2{font-size:4.8cqw}
+.toc{display:flex;flex-direction:column;justify-content:center;margin-bottom:2cqw}
+.toc div{display:grid;grid-template-columns:5.5cqw 1fr;align-items:baseline;padding:1.7cqw 0;border-top:1px solid var(--line);font-size:2.3cqw;letter-spacing:-.025em;color:#fff}
+.toc div:last-child{border-bottom:1px solid var(--line)}
+.toc b{font-weight:500;font-size:1.2cqw;color:var(--c)}
+
+/* 3 — statement */
+.statement .light{background:radial-gradient(60% 85% at 100% 100%,rgba(30,123,196,.4),transparent 70%),radial-gradient(35% 50% at 80% 110%,rgba(224,50,60,.25),transparent 70%)}
+.statement .in{display:flex;flex-direction:column;justify-content:center}
+.statement h2{font-size:6cqw;max-width:15ch;line-height:1.02}
+.statement .sub{font-size:1.7cqw;max-width:48cqw;margin-top:2.6cqw}
+
+/* 4, 5 — numbers, three at a time */
+.nums .light{background:var(--glow)}
+.nums .row{position:absolute;left:6cqw;right:6cqw;bottom:8.4cqw;display:grid;grid-template-columns:repeat(3,1fr)}
+.nums .row div{position:relative;padding:2.4cqw 3cqw 0 0;border-top:1px solid var(--line-2)}
+.nums .row div+div{padding-left:3cqw;border-left:1px solid var(--line)}
+.nums .row div:before{content:"";position:absolute;top:-1px;left:0;width:4cqw;height:2px;background:var(--c)}
+.nums .row div+div:before{left:3cqw}
+.nums .row b{display:block;font-size:8.6cqw;font-weight:300;letter-spacing:-.06em;line-height:.95;color:#fff}
+.nums .row b em{font-style:normal;color:var(--c)}
+.nums .row span{display:block;margin-top:1.4cqw;font-size:1.45cqw;color:var(--text-2);line-height:1.45;max-width:24cqw}
+
+/* 6, 7 — why profinch, three reasons at a time */
+.why .light{background:radial-gradient(45% 60% at 100% 0%,rgba(30,123,196,.22),transparent 70%)}
+.why .cards{position:absolute;left:6cqw;right:6cqw;top:17cqw;bottom:7.6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.why .card{position:relative;overflow:hidden;border-radius:1.8cqw;padding:2.6cqw 2.6cqw 2.4cqw;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.why .card:before{content:"";position:absolute;inset:0;background:var(--g);pointer-events:none}
+.why .card > *{position:relative}
+.why .card .n{font-size:1.2cqw;font-weight:500;color:var(--c)}
+.why .card h3{font-size:2.3cqw;font-weight:600;letter-spacing:-.03em;line-height:1.12;margin-top:auto}
+.why .card p{font-size:1.35cqw;color:var(--text-2);line-height:1.5;margin-top:1cqw}
+.pager{position:absolute;right:6cqw;top:6.2cqw;font-size:1.15cqw;color:var(--muted)}
+.pager b{color:#fff;font-weight:500}
+
+/* 8 — global clientele */
+.globe8 .light{background:radial-gradient(50% 70% at 0% 100%,rgba(132,48,143,.42),transparent 70%),radial-gradient(40% 55% at 100% 0%,rgba(30,123,196,.3),transparent 70%)}
+.globe8 .in{bottom:auto}
+.globe8 .map{position:absolute;left:50%;transform:translateX(-50%);top:17.5cqw;width:78cqw;height:30cqw}
+.globe8 .base{position:absolute;left:6cqw;bottom:13cqw;display:flex;flex-direction:column;gap:.5cqw}
+.globe8 .base b{font-size:2.6cqw;font-weight:300;letter-spacing:-.06em;line-height:1;color:#fff}
+.globe8 .base b em{font-style:normal;color:var(--l-red)}
+.globe8 .base p{font-size:1.2cqw;color:var(--text-2);line-height:1.4}
+
+/* present mode */
+.present{background:#000;overflow:hidden}
+.present .bar{opacity:0;transition:opacity .3s}.present .bar:hover{opacity:1}
+.present .deck{max-width:none;padding:0;height:100vh;justify-content:center;align-items:center}
+.present .slide{display:none;width:min(100vw,177.78vh);border-radius:0}
+.present .slide.cur{display:block}
+</style>
+</head>
+<body>
+
+<div class="bar"><span>Corporate deck · Concept A</span><button id="play">Present ▸</button></div>
+
+<main class="deck" id="deck">
+
+  <!-- 1 · Cover -->
+  <section class="slide cover">
+    <div class="light"></div>
+    <canvas class="lines" id="c1"></canvas>
+    <div class="in">
+      <img class="logo" src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt="Profinch">
+      <h1>Building <b>Adaptable</b> Enterprise</h1>
+      <div class="svc">
+        <span style="--c:var(--l-blue)">Consulting for core, digital, risk management and insurance systems</span>
+        <span style="--c:var(--l-red)">System integration, infrastructure and managed services</span>
+      </div>
+    </div>
+    <div class="foot"><span></span><span>Profinch Confidential — Restricted · 2026</span></div>
+  </section>
+
+  <!-- 2 · Contents -->
+  <section class="slide contents">
+    <div class="light"></div>
+    <div class="in">
+      <h2>Contents</h2>
+      <div class="toc">
+        <div style="--c:var(--l-blue)"><b>01</b>Our credentials</div>
+        <div style="--c:var(--l-purple)"><b>02</b>Customer credentials</div>
+        <div style="--c:var(--l-red)"><b>03</b>Consulting services</div>
+        <div style="--c:var(--l-blue)"><b>04</b>Our unique proposition</div>
+        <div style="--c:var(--l-purple)"><b>05</b>Client testimonials</div>
+      </div>
+    </div>
+    <div class="foot"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt=""><span>Profinch Confidential — Restricted · 2</span></div>
+  </section>
+
+  <!-- 3 · Statement -->
+  <section class="slide statement">
+    <div class="light"></div>
+    <div class="in">
+      <p class="kicker"><i></i>Our credentials</p>
+      <h2>We are in the business of making clients <b>successful.</b></h2>
+      <p class="sub">A new-age technology company, growing strength by strength with one focus: accelerated value for our customers.</p>
+    </div>
+    <div class="foot"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt=""><span>Profinch Confidential — Restricted · 3</span></div>
+  </section>
+
+  <!-- 4 · Numbers: scale -->
+  <section class="slide nums" style="--glow:radial-gradient(55% 75% at 100% 0%,rgba(30,123,196,.38),transparent 70%),radial-gradient(35% 50% at 0% 100%,rgba(132,48,143,.25),transparent 70%)">
+    <div class="light"></div>
+    <div class="in">
+      <p class="kicker"><i></i>Our credentials</p>
+      <h2 class="t">Global reach, <b>built over a decade.</b></h2>
+    </div>
+    <div class="row">
+      <div style="--c:var(--l-blue)"><b>170<em>+</em></b><span>customers across banking, insurance and enterprise</span></div>
+      <div style="--c:var(--l-purple)"><b>60<em>+</em></b><span>countries across Europe, ANZ, APAC, the Middle East and Africa</span></div>
+      <div style="--c:var(--l-red)"><b>650<em>+</em></b><span>employees across locations, 450+ of them in delivery</span></div>
+    </div>
+    <div class="foot"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt=""><span>Profinch Confidential — Restricted · 4</span></div>
+  </section>
+
+  <!-- 5 · Numbers: momentum -->
+  <section class="slide nums" style="--glow:radial-gradient(55% 75% at 100% 100%,rgba(224,50,60,.3),transparent 70%),radial-gradient(45% 60% at 70% 115%,rgba(132,48,143,.35),transparent 70%)">
+    <div class="light"></div>
+    <div class="in">
+      <p class="kicker" style="--c:var(--l-red)"><i></i>Our credentials</p>
+      <h2 class="t">Clients stay. <b>The business grows.</b></h2>
+    </div>
+    <div class="row">
+      <div style="--c:var(--l-blue)"><b>80%<em>+</em></b><span>of customers come back for their next programme</span></div>
+      <div style="--c:var(--l-purple)"><b>20%<em>+</em></b><span>year-on-year revenue growth with strong EBITDA</span></div>
+      <div style="--c:var(--l-red)"><b>200K<em>+</em></b><span>person-days delivered in development, managed services, cloud and infrastructure</span></div>
+    </div>
+    <div class="foot"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt=""><span>Profinch Confidential — Restricted · 5</span></div>
+  </section>
+
+  <!-- 6 · Why Profinch: expertise -->
+  <section class="slide why">
+    <div class="light"></div>
+    <div class="in">
+      <p class="kicker" style="--c:var(--l-purple)"><i></i>Our unique proposition</p>
+      <h2 class="t">Why institutions <b>choose Profinch.</b></h2>
+      <span class="pager"><b>01</b> / 02</span>
+    </div>
+    <div class="cards">
+      <div class="card" style="--c:var(--l-blue);--g:radial-gradient(90% 70% at 100% 0%,rgba(30,123,196,.55),transparent 70%)"><span class="n">01</span><h3>Leading Oracle partner</h3><p>A global partner for OFSS and Oracle products, with proven SI and managed services expertise.</p></div>
+      <div class="card" style="--c:var(--l-purple);--g:radial-gradient(90% 70% at 100% 0%,rgba(132,48,143,.6),transparent 70%)"><span class="n">02</span><h3>Deep product competence</h3><p>Hands-on depth across the Oracle OFSS stack: core, digital, analytics and insurance.</p></div>
+      <div class="card" style="--c:var(--l-red);--g:radial-gradient(90% 70% at 100% 0%,rgba(224,50,60,.5),transparent 70%)"><span class="n">03</span><h3>100% successful track record</h3><p>Multi-country, multi-stream, progressive rollouts and greenfield set-ups on the latest technology.</p></div>
+    </div>
+    <div class="foot"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt=""><span>Profinch Confidential — Restricted · 6</span></div>
+  </section>
+
+  <!-- 7 · Why Profinch: reach -->
+  <section class="slide why">
+    <div class="light"></div>
+    <div class="in">
+      <p class="kicker" style="--c:var(--l-purple)"><i></i>Our unique proposition</p>
+      <h2 class="t">Why institutions <b>choose Profinch.</b></h2>
+      <span class="pager"><b>02</b> / 02</span>
+    </div>
+    <div class="cards">
+      <div class="card" style="--c:var(--l-blue);--g:radial-gradient(90% 70% at 100% 0%,rgba(30,123,196,.55),transparent 70%)"><span class="n">04</span><h3>Cloud-certified team</h3><p>Certified architects with a successful track record of cloud deployments.</p></div>
+      <div class="card" style="--c:var(--l-purple);--g:radial-gradient(90% 70% at 100% 0%,rgba(132,48,143,.6),transparent 70%)"><span class="n">05</span><h3>Digital innovation</h3><p>Digital automation and application development that extend the core platform.</p></div>
+      <div class="card" style="--c:var(--l-red);--g:radial-gradient(90% 70% at 100% 0%,rgba(224,50,60,.5),transparent 70%)"><span class="n">06</span><h3>Marquee names, 40+ alliances</h3><p>Adopted by leading institutions in every region, backed by 40+ alliance and technology partners.</p></div>
+    </div>
+    <div class="foot"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt=""><span>Profinch Confidential — Restricted · 7</span></div>
+  </section>
+
+  <!-- 8 · Global clientele -->
+  <section class="slide globe8">
+    <div class="light"></div>
+    <div class="in">
+      <div>
+        <p class="kicker"><i></i>Customer credentials</p>
+        <h2 class="t">A global <b>clientele.</b></h2>
+      </div>
+    </div>
+    <canvas class="map" id="map8"></canvas>
+    <div class="base">
+      <b>500<em>+</em></b>
+      <p>projects delivered</p>
+    </div>
+    <div class="foot"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt=""><span>Profinch Confidential — Restricted · 8</span></div>
+  </section>
+
+</main>
+
+<script>
+const PAL=[[93,169,233],[176,111,208],[255,107,115]];
+const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const palAt=u=>u<.5?mix(PAL[0],PAL[1],u*2):mix(PAL[1],PAL[2],(u-.5)*2);
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return [r.width,r.height,c]}
+
+/* ---------- convergence lines (same motif as the concept A website) ---------- */
+function convergence(cv,o){
+  let W,H,c,t=0,vis=true;
+  function size(){[W,H,c]=fit(cv)}
+  function bez(p0,p1,p2,u){const v=1-u;return [v*v*p0[0]+2*v*u*p1[0]+u*u*p2[0],v*v*p0[1]+2*v*u*p1[1]+u*u*p2[1]]}
+  function draw(){
+    if(!W) return; t+=.01; c.clearRect(0,0,W,H);
+    const n=o.lines, F=[o.fx*W,o.fy*H], fade=o.fade||0;
+    c.globalCompositeOperation='lighter';
+    for(let i=0;i<n;i++){
+      const s=i/(n-1), y0=H*(-.15+1.3*s);
+      const P0=[-10,y0], C1=[F[0]*.55,y0*.45+F[1]*.55+Math.sin(t+i*.35)*H*.03], end=[W+10,F[1]+(s-.5)*H*(o.out||.35)];
+      const C2=[F[0]+(W-F[0])*.5,F[1]+(s-.5)*H*(o.out||.35)*.3];
+      const [r,g,b]=palAt(s);
+      const gr=c.createLinearGradient(0,0,W,0);
+      gr.addColorStop(0,`rgba(${r},${g},${b},0)`); gr.addColorStop(fade+.02,`rgba(${r},${g},${b},0)`);
+      gr.addColorStop(Math.min(.98,o.fx-.02),`rgba(${r},${g},${b},.55)`); gr.addColorStop(1,`rgba(${r},${g},${b},.12)`);
+      c.strokeStyle=gr; c.lineWidth=1; c.globalAlpha=.35+.45*Math.abs(s-.5)*2;
+      c.beginPath(); c.moveTo(...P0); c.quadraticCurveTo(...C1,...F); c.quadraticCurveTo(...C2,...end); c.stroke();
+      const pu=((t*.18+i*.618)%1);
+      if(pu>fade+.1&&i%2===0){const [x,y]=bez(P0,C1,F,pu),[x2,y2]=bez(P0,C1,F,Math.max(0,pu-.05));
+        const pg=c.createLinearGradient(x2,y2,x,y); pg.addColorStop(0,`rgba(${r},${g},${b},0)`); pg.addColorStop(1,'rgba(255,255,255,.9)');
+        c.globalAlpha=.9; c.strokeStyle=pg; c.lineWidth=1.6; c.beginPath(); c.moveTo(x2,y2); c.lineTo(x,y); c.stroke();}
+    }
+    c.globalAlpha=1;
+    const R=W*.08, fg=c.createRadialGradient(F[0],F[1],0,F[0],F[1],R);
+    fg.addColorStop(0,'rgba(255,255,255,.55)'); fg.addColorStop(.15,'rgba(176,111,208,.3)'); fg.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=fg; c.beginPath(); c.arc(F[0],F[1],R,0,6.29); c.fill();
+    c.globalCompositeOperation='source-over';
+  }
+  size(); addEventListener('resize',size);
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  (function loop(){if(vis)draw();requestAnimationFrame(loop)})();
+}
+convergence(document.getElementById('c1'),{lines:80,fx:.78,fy:.38,fade:.42,out:.22});
+
+/* ---------- dotted world map with client pins ---------- */
+const CLIENTS=[[-77,38.9],[-97,32.8],[-0.1,51.5],[-2.2,53.5],[4.9,52.4],[8.7,50.1],[2.3,48.9],[23.7,37.9],[33,35],
+ [3.4,6.5],[7.4,9.1],[-0.2,5.6],[-4,5.3],[2.1,13.5],[38.7,9],[36.8,-1.3],[39.3,-6.8],[32.6,0.3],[28.3,-15.4],[31,-17.8],[25.9,-24.6],[28,-26.2],[18.4,-33.9],
+ [32.6,-25.9],[33.8,-13.9],[15.3,-4.3],[45.3,2],[13.2,32.9],[10.2,36.8],[31.2,30],[32.5,15.6],[29.4,-3.4],[30.1,-1.9],[17,-22.6],
+ [55.3,25.2],[54.4,24.5],[58.4,23.6],[48,29.4],[46.7,24.7],[39.2,21.5],[51.5,25.3],[50.6,26.2],[35.9,31.9],[35.5,33.9],[44.4,33.3],[43.9,36.2],
+ [69.2,41.3],[68.8,38.6],[69.2,34.5],[76.9,43.2],[74.6,42.9],[71.4,51.2],[49.9,40.4],
+ [77.6,12.97],[72.9,19.1],[77.2,28.6],[79.9,6.9],[90.4,23.8],[85.3,27.7],[96.2,16.8],[101.7,3.1],[103.8,1.35],[106.8,-6.2],[121,14.6],[73.5,4.2],
+ [147.2,-9.4],[151.2,-33.9],[144.9,-37.8],[178.4,-18.1]];
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/+esm'),
+  import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r.json())
+]).then(([geo,topo,world])=>{
+  const land=topo.feature(world,world.objects.land), cv=document.getElementById('map8');
+  const dots=[]; for(let lat=72;lat>-46;lat-=2.2) for(let lon=-125;lon<180;lon+=2.2) if(geo.geoContains(land,[lon,lat])) dots.push([lon,lat]);
+  let W,H,c,proj,vis=true;
+  function size(){[W,H,c]=fit(cv); proj=geo.geoEquirectangular().fitExtent([[0,0],[W,H]],{type:'MultiPoint',coordinates:[[-125,72],[180,-46]]});}
+  size(); addEventListener('resize',size);
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  (function draw(now){
+    requestAnimationFrame(draw); if(!vis||!W) return;
+    c.clearRect(0,0,W,H); const u=W/1000, tt=(now||0)/1000;
+    c.fillStyle='rgba(190,205,230,.22)';
+    for(const d of dots){const [x,y]=proj(d); c.beginPath(); c.arc(x,y,1.9*u,0,6.283); c.fill();}
+    CLIENTS.forEach((p,i)=>{const [x,y]=proj(p), a=.7+.3*Math.sin(tt*1.3+i);
+      c.beginPath(); c.arc(x,y,4.2*u,0,6.283); c.fillStyle=`rgba(93,169,233,${a})`; c.fill();});
+
+  })();
+}).catch(e=>console.warn('map failed',e));
+
+/* ---------- present mode: one slide at a time, arrows / click ---------- */
+const slides=[...document.querySelectorAll('.slide')]; let cur=0;
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('cur',k===cur));dispatchEvent(new Event('resize'))}
+document.getElementById('play').onclick=()=>{document.body.classList.add('present');show(0);document.documentElement.requestFullscreen?.()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.body.classList.remove('present');dispatchEvent(new Event('resize'))}});
+addEventListener('keydown',e=>{if(!document.body.classList.contains('present'))return;
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))show(cur+1);
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(cur-1);
+  if(e.key==='Escape'){document.body.classList.remove('present');dispatchEvent(new Event('resize'))}});
+// #cover opens straight on the first slide (used by the concepts navigator preview)
+if(location.hash==='#cover'){document.body.classList.add('present');show(0);}
+document.getElementById('deck').addEventListener('click',()=>{if(document.body.classList.contains('present'))show(cur+1)});
+</script>
+</body>
+</html>

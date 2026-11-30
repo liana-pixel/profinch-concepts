@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profinch — Concept A · Murmuration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070D;
+  --bg-2:#090D18;
+  --bg-3:#0D1322;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --text:#F4F7FB;
+  --text-2:#B3BDCC;
+  --muted:#7C889B;
+  --blue:#1E7BC4; --blue-h:#2A8BD8;
+  --red:#E0323C; --purple:#84308F;
+  --l-blue:#5DA9E9; --l-purple:#B06FD0; --l-red:#FF6B73;
+  --radius:22px;
+  --max:1280px;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* film grain over everything: keeps the light soft and printed, not digital */
+body:after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+b,strong{font-weight:700}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+h1,h2,h3{font-weight:300;letter-spacing:-.03em;line-height:1.06;color:#fff}
+h1 b,h2 b,h3 b{font-weight:700}
+h2{font-size:clamp(34px,4.4vw,60px)}
+.sec{padding:140px 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px;position:relative;z-index:2}
+.head h2{max-width:18ch}
+.head p{color:var(--text-2);max-width:420px}
+
+/* light: every section gets one light source cropped off an edge (brand rule: one motif, top-right, low contrast) */
+.lit{position:relative;isolation:isolate}
+.lit:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--light)}
+.edge{position:relative}
+.edge:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent 5%,rgba(93,169,233,.45) 35%,rgba(176,111,208,.45) 60%,transparent 95%)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .2s,box-shadow .25s,background .2s;white-space:nowrap;border:0;cursor:pointer}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-h);transform:translateY(-1px);box-shadow:0 14px 34px -12px rgba(30,123,196,.9)}
+.btn-ghost{background:rgba(255,255,255,.05);color:#fff;box-shadow:inset 0 0 0 1px var(--line-2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-white{background:#fff;color:#05070D}
+.btn-white:hover{transform:translateY(-1px)}
+
+/* nav — glass */
+.nav{position:fixed;top:16px;left:0;right:0;z-index:50}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 8px 0 24px;border-radius:999px;background:rgba(12,17,30,.45);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
+.nav.scrolled .nav-bar{background:rgba(9,13,24,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 40px -20px rgba(0,0,0,.8)}
+.logo img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.nav-links{display:flex;gap:32px;font-size:14.5px;color:var(--text-2);font-weight:400}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;gap:8px;align-items:center}
+.nav-cta .btn{height:48px;padding:0 22px;font-size:14.5px}
+.menu-btn{display:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);border:0;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn span,.menu-btn span:before,.menu-btn span:after{width:16px;height:1.5px;background:#fff;display:block;position:relative;transition:transform .25s,background .25s}
+.menu-btn span:before,.menu-btn span:after{content:"";position:absolute;left:0}
+.menu-btn span:before{top:-5px}.menu-btn span:after{top:5px}
+.nav.open .menu-btn span{background:transparent}
+.nav.open .menu-btn span:before{transform:translateY(5px) rotate(45deg)}
+.nav.open .menu-btn span:after{transform:translateY(-5px) rotate(-45deg)}
+.mob-menu{display:none}
+
+/* hero — photo, person on the right, dark open space on the left for the words */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:150px 0 110px;overflow:hidden;background:var(--bg)}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%;filter:brightness(.88) saturate(.95);transform:scale(1.02);transform-origin:75% 40%;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.06)}}
+.hero-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(5,7,13,.86) 0%,rgba(5,7,13,.72) 30%,rgba(5,7,13,.32) 52%,rgba(5,7,13,.08) 72%,rgba(5,7,13,.12)),
+  linear-gradient(0deg,var(--bg),rgba(5,7,13,0) 20%),
+  linear-gradient(180deg,rgba(5,7,13,.5),transparent 22%),
+  rgba(5,7,13,.14)}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero .wrap a{pointer-events:auto}
+.hero h1{font-size:clamp(46px,6.4vw,96px);max-width:10.5ch;margin-bottom:28px;letter-spacing:-.04em;line-height:1.02}
+.hero .lede{font-size:19px;color:var(--text-2);max-width:470px}
+.hero .ctas{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+.hero-foot{position:absolute;left:0;right:0;bottom:30px;z-index:2}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+.hero-foot .scroll{display:flex;align-items:center;gap:10px}
+.hero-foot .scroll i{width:1px;height:28px;background:linear-gradient(var(--l-blue),transparent);display:block;animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* logos */
+.logos{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.logos .wrap{display:flex;align-items:center;gap:40px}
+.logos p{flex:none;color:var(--muted);font-size:14.5px;max-width:160px;line-height:1.4}
+.marquee{overflow:hidden;flex:1;background:var(--bg);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{background:var(--bg);display:flex;gap:44px;width:max-content;animation:scroll 40s linear infinite;align-items:center}
+.track img{height:76px;width:auto;filter:grayscale(1) invert(1) brightness(1.15) contrast(4);mix-blend-mode:screen;opacity:.62;transition:opacity .3s}
+.track img:hover{opacity:1}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{padding:0;background:var(--bg)}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:72px 32px 64px;position:relative;border-right:1px solid var(--line);overflow:hidden;cursor:default}
+.stat:last-child{border-right:0}
+.stat:before{content:"";position:absolute;left:0;right:0;bottom:-60%;height:100%;background:radial-gradient(50% 50% at 50% 100%,var(--g),transparent 70%);opacity:.0;transition:opacity .6s,bottom .6s}
+.stat:hover:before,.stat.lead:before{opacity:.55;bottom:-45%}
+.stat-row:hover .stat.lead:not(:hover):before{opacity:0;bottom:-60%}
+.stat .v{font-size:clamp(54px,5.8vw,92px);font-weight:300;letter-spacing:-.05em;line-height:1;color:#fff;display:inline-flex;height:1em;overflow:hidden;position:relative}
+.stat .v .dg{display:inline-block;height:1em;overflow:hidden;transition:width 1.4s cubic-bezier(.16,.84,.22,1)}
+.stat .v .strip{display:flex;flex-direction:column;transition:transform 1.9s cubic-bezier(.16,.84,.22,1),filter 1.9s;filter:blur(3px)}
+.stat .v .strip span{height:1em;line-height:1;display:block}
+.stats.go .stat .v .strip{filter:blur(0)}
+.stat .v .plus{font-weight:700;color:var(--c);opacity:0;transform:translateY(.25em);transition:opacity .6s,transform .6s;line-height:1}
+.stats.go .stat .v .plus{opacity:1;transform:none}
+.stat .k{position:relative;margin-top:18px;color:var(--text-2);font-size:15.5px;line-height:1.45;opacity:0;transform:translateY(10px);transition:opacity .8s .3s,transform .8s .3s}
+.stats.go .stat .k{opacity:1;transform:none}
+
+/* services — list + live stage */
+.services{--light:radial-gradient(55% 60% at 100% 0%,rgba(30,123,196,.2),transparent 70%),var(--bg-2);overflow:hidden}
+.svc{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:stretch}
+.svc-list{list-style:none;border-top:1px solid var(--line)}
+.svc-list li{border-bottom:1px solid var(--line);position:relative}
+.svc-list button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:22px;padding:24px 4px;cursor:pointer}
+.svc-list .n{font-size:13px;color:var(--muted);width:24px;flex:none;font-weight:400;transition:color .3s}
+.svc-list .t{font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;line-height:1.2;color:var(--text-2);transition:color .3s;flex:1}
+.svc-list .go{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--line-2);opacity:0;transform:translateX(-8px) rotate(-45deg);transition:opacity .3s,transform .3s,background .3s}
+.svc-list li:after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--c)}
+.svc-list li.on:after{animation:prog 7s linear forwards}
+.svc-list li.on .t{color:#fff;font-weight:600}
+.svc-list li.on .n{color:var(--c)}
+.svc-list li.on .go{opacity:1;transform:none;background:rgba(255,255,255,.06)}
+.svc-list li:hover .t{color:#fff}
+.svc-list .d{display:none}
+@keyframes prog{to{width:100%}}
+.svc-stage{position:relative;border-radius:28px;overflow:hidden;background:#070A14;box-shadow:inset 0 0 0 1px var(--line);min-height:520px;display:flex;flex-direction:column;justify-content:flex-end}
+.svc-stage .glow{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.svc-stage .glow.on{opacity:1}
+#conv{position:absolute;inset:0;width:100%;height:100%}
+.svc-info{position:relative;padding:36px 36px 34px;background:linear-gradient(0deg,rgba(7,10,20,.92) 40%,transparent)}
+.svc-info h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:12px;transition:opacity .35s}
+.svc-info p{color:var(--text-2);max-width:440px;transition:opacity .35s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none;transition:opacity .35s}
+.chips li{font-size:13.5px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line-2);color:#E4E9F0;font-weight:400}
+.svc-info.swap h3,.svc-info.swap p,.svc-info.swap .chips{opacity:0}
+
+/* presence — dotted world map */
+.firsts .head h2{max-width:22ch}
+.firsts{--light:radial-gradient(50% 55% at 0% 100%,rgba(132,48,143,.3),transparent 70%),radial-gradient(40% 40% at 100% 0%,rgba(30,123,196,.16),transparent 70%),var(--bg);overflow:hidden}
+.map-wrap{position:relative;width:100%;aspect-ratio:2.05/1;margin-top:-10px}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-card{position:absolute;z-index:2;opacity:0;width:290px;padding:18px 20px;border-radius:18px;background:rgba(9,13,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line-2),0 20px 50px -20px rgba(0,0,0,.8);transition:left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),opacity .3s;pointer-events:none}
+.map-card .r1{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.map-card img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.map-card b{font-weight:600;font-size:17px;color:#fff}
+.map-card em{font-style:normal;margin-left:auto;font-size:13px;color:var(--c)}
+.map-card p{font-size:14.5px;color:var(--text-2);line-height:1.45}
+.map-card.show{opacity:1}
+#map.hot{cursor:pointer}
+.map-foot{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:10px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.legend{display:flex;gap:26px;font-size:14px;color:var(--text-2);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:9px}
+.legend i{width:9px;height:9px;border-radius:50%;display:block}
+
+/* pro / finch */
+.people{--light:radial-gradient(45% 50% at 100% 0%,rgba(224,50,60,.16),transparent 70%),var(--bg-2);overflow:hidden}
+.people .head{align-items:flex-end}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pf-card{position:relative;border-radius:28px;overflow:hidden;min-height:420px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;background:#080C17;box-shadow:inset 0 0 0 1px var(--line)}
+.pf-card .light{position:absolute;inset:0;pointer-events:none;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.pf-card:hover .light{transform:scale(1.08)}
+/* one soft light per card, cropped off an edge, like the brand book covers */
+.pf-card.pro .light{background:
+  radial-gradient(75% 95% at 105% -5%,rgba(64,150,230,.95),rgba(30,123,196,.45) 35%,rgba(30,123,196,.1) 62%,transparent 80%),
+  radial-gradient(50% 60% at 80% 110%,rgba(132,48,143,.45),transparent 70%);transform-origin:100% 0}
+.pf-card.finch .light{background:
+  radial-gradient(70% 90% at 105% 105%,rgba(240,70,80,.85),rgba(224,50,60,.35) 38%,transparent 72%),
+  radial-gradient(75% 85% at 45% 125%,rgba(150,60,170,.75),rgba(132,48,143,.2) 50%,transparent 75%),
+  radial-gradient(45% 50% at 105% -5%,rgba(30,123,196,.35),transparent 70%);transform-origin:100% 100%}
+.pf-card .word{position:relative;font-size:clamp(84px,10vw,150px);line-height:.9;letter-spacing:-.05em;color:#fff}
+.pf-card.pro .word{font-weight:300}
+.pf-card.finch .word{font-weight:700}
+.pf-card .txt{position:relative;max-width:360px}
+.pf-card .txt b{display:block;font-weight:600;font-size:18px;margin-bottom:4px;color:#fff}
+.pf-card .txt span{color:var(--text-2);font-size:15.5px}
+.team-row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px}
+.team-row div{padding:4px 28px 0;border-left:1px solid var(--line)}
+.team-row div:first-child{padding-left:0;border-left:0}
+.team-row b{display:block;font-size:clamp(36px,3.4vw,50px);font-weight:300;letter-spacing:-.05em;line-height:1;color:#fff}
+.team-row b em{font-style:normal;color:var(--c)}
+.team-row span{display:block;margin-top:12px;color:var(--text-2);font-size:15px;line-height:1.4;max-width:220px}
+
+/* cases */
+.cases{--light:radial-gradient(60% 45% at 50% 0%,rgba(30,123,196,.14),transparent 70%),var(--bg)}
+.case-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.case{border-radius:var(--radius);background:var(--bg-3);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.case:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line-2),0 30px 60px -30px rgba(0,0,0,.9)}
+.case .art{height:220px;position:relative;overflow:hidden}
+.case .art canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.case:hover .art canvas{transform:scale(1.07)}
+.case .art .tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(5,7,13,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
+.case .art .tag img{width:14px;height:10px;border-radius:2px;object-fit:cover}
+.case .body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.case .client{font-size:14px;color:var(--muted)}
+.case h3{font-size:19px;line-height:1.3;letter-spacing:-.015em;font-weight:500}
+.case .rm{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:500;display:flex;gap:8px;align-items:center;color:var(--l-blue)}
+.cases .foot-link{margin-top:40px}
+
+/* quotes — one voice at a time, arrows */
+.quotes-sec{--light:radial-gradient(50% 60% at 0% 50%,rgba(30,123,196,.16),transparent 70%),radial-gradient(40% 50% at 100% 100%,rgba(132,48,143,.2),transparent 70%),var(--bg-2)}
+.qx{position:relative}
+.qx .mark{font-size:140px;line-height:.6;height:62px;font-weight:700;color:var(--c,var(--l-blue));transition:color .5s;display:block}
+.qx blockquote{font-size:clamp(28px,3.4vw,52px);line-height:1.18;letter-spacing:-.03em;font-weight:300;color:#fff;max-width:24ch;min-height:3.6em}
+.qx .swapper{transition:opacity .4s,transform .4s}
+.qx .swapper.swap{opacity:0;transform:translateY(10px)}
+.q-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.q-who{display:flex;align-items:center;gap:16px}
+.q-who .lg{width:54px;height:54px;border-radius:14px;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.q-who .lg img{width:100%;height:100%;object-fit:contain;padding:4px}
+.q-who .lg.av{background:rgba(255,107,115,.16);color:var(--l-red);font-weight:600;font-size:15px}
+.q-who b{display:block;font-weight:500;font-size:17px;line-height:1.3;color:#fff}
+.q-who span{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.q-nav{display:flex;align-items:center;gap:10px;flex:none}
+.q-count{font-size:14px;color:var(--muted);margin-right:10px;font-variant-numeric:tabular-nums}
+.q-count b{color:#fff;font-weight:500}
+.q-arrow{all:unset;cursor:pointer;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px var(--line-2);color:#fff;transition:background .25s,box-shadow .25s}
+.q-arrow:hover{background:var(--blue);box-shadow:none}
+.q-arrow:focus-visible{outline:2px solid var(--l-blue);outline-offset:3px}
+
+/* video */
+.video-sec{padding-top:0;background:var(--bg-2)}
+.video{display:grid;grid-template-columns:1.35fr 1fr;border-radius:30px;overflow:hidden;position:relative;background:#070A14;box-shadow:inset 0 0 0 1px var(--line);min-height:500px}
+.video .thumb{position:relative;overflow:hidden;cursor:pointer;min-height:320px}
+.video .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.3);transform-origin:100% 25%;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.video .thumb:hover img{transform:scale(1.35)}
+.video .thumb .shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#070A14),rgba(5,7,13,.18)}
+.video .play{position:absolute;left:50%;top:50%;margin:-44px 0 0 -44px;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);transition:transform .3s,background .3s}
+.video .play:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.4);opacity:0}}
+.video .thumb:hover .play{transform:scale(1.08);background:var(--blue)}
+.video .dur{position:absolute;left:20px;top:20px;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(5,7,13,.55);backdrop-filter:blur(8px);color:#fff}
+.video .txt{position:relative;padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden}
+.video .txt:before{content:"";position:absolute;width:520px;height:520px;right:-260px;bottom:-280px;background:radial-gradient(closest-side,rgba(224,50,60,.35),transparent);pointer-events:none}
+.video .txt small{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-2)}
+.video .txt small i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(224,50,60,.25)}
+.video .txt h3{position:relative;font-size:clamp(26px,2.6vw,38px);line-height:1.18}
+.video .who{position:relative;display:flex;gap:14px;align-items:center;font-size:15px;font-weight:400}
+.video .who .av{width:48px;height:48px;border-radius:14px;background:rgba(93,169,233,.14);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--l-blue)}
+.video .who span{display:block;color:var(--muted);font-size:13.5px}
+
+/* news */
+.news-sec{--light:radial-gradient(45% 50% at 100% 0%,rgba(132,48,143,.18),transparent 70%),var(--bg)}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news{border-radius:var(--radius);background:var(--bg-3);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.news:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 1px var(--line-2),0 30px 60px -30px rgba(0,0,0,.9)}
+.news .ph{height:230px;overflow:hidden}
+.news .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.news:hover .ph img{transform:scale(1.05)}
+.news .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.news .meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.news .meta b{font-weight:500;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:#E4E9F0}
+.news h3{font-size:19px;line-height:1.32;letter-spacing:-.015em;font-weight:500}
+.news .rm{margin-top:auto;font-size:14.5px;font-weight:500;display:flex;gap:8px;align-items:center;color:var(--l-blue)}
+
+/* cta — convergence */
+.cta{position:relative;overflow:hidden;padding:170px 0;background:
+  radial-gradient(45% 60% at 80% 50%,rgba(132,48,143,.28),transparent 70%),
+  radial-gradient(30% 40% at 82% 50%,rgba(224,50,60,.16),transparent 70%),
+  #04060B}
+#lines{position:absolute;inset:0;width:100%;height:100%}
+.cta .wrap{position:relative;pointer-events:none}
+.cta .wrap a{pointer-events:auto}
+.cta h2{font-size:clamp(40px,4.8vw,70px);max-width:15ch}
+.cta p{color:var(--text-2);margin:26px 0 38px;font-size:18px;max-width:440px}
+
+/* newsletter */
+.newsletter{padding:80px 0;background:var(--bg)}
+.newsletter .box{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:44px 48px;border-radius:28px;background:linear-gradient(120deg,rgba(30,123,196,.12),rgba(132,48,143,.1) 60%,rgba(224,50,60,.08));box-shadow:inset 0 0 0 1px var(--line)}
+.newsletter h3{font-size:clamp(26px,2.6vw,36px)}
+.newsletter p{color:var(--text-2);margin-top:10px;font-size:16px;max-width:420px}
+.nl-form{display:flex;gap:8px;background:rgba(5,7,13,.6);border-radius:999px;padding:6px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.nl-form input{flex:1;border:0;outline:0;background:transparent;padding:0 20px;font-size:15.5px;min-width:0;color:#fff;font-weight:300}
+.nl-form input::placeholder{color:var(--muted)}
+.nl-form .btn{height:48px}
+.nl-note{font-size:13px;color:var(--muted);margin-top:10px;padding-left:20px}
+
+/* footer */
+footer{padding:70px 0 40px;color:var(--text-2);font-size:15px;background:var(--bg);border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.foot h4{font-size:14px;color:#fff;font-weight:500;margin-bottom:16px}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot a{transition:color .2s}
+.foot a:hover{color:#fff}
+.foot .brand img{height:26px;width:auto;filter:brightness(0) invert(1)}
+.foot .brand p{margin-top:18px;color:var(--muted);max-width:30ch}
+.foot .brand p b{color:var(--text-2)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.offices{display:flex;gap:18px}
+.offices span{display:flex;align-items:center;gap:7px}
+.offices i{width:6px;height:6px;border-radius:50%}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.track{animation:none}.video .play:before,.hero-foot .scroll i{animation:none}}
+
+.concept-tag{position:fixed;right:16px;bottom:16px;z-index:60;background:rgba(255,255,255,.92);color:#05070D;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:500;display:flex;gap:8px;align-items:center}
+.concept-tag i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+@media (max-width:1080px){
+  .nav-links{display:none}
+  .menu-btn{display:flex}
+  .mob-menu{display:block;max-height:0;overflow:hidden;transition:max-height .4s;margin-top:8px;border-radius:24px;background:rgba(9,13,24,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .nav.open .mob-menu{max-height:420px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .mob-menu a{display:block;padding:14px 24px;font-size:17px;border-bottom:1px solid var(--line)}
+  .mob-menu a:last-child{border-bottom:0}
+  .head{flex-direction:column;align-items:flex-start;gap:18px}
+  .svc{grid-template-columns:1fr;gap:28px}
+  .svc-stage{min-height:460px}
+  .map-wrap{aspect-ratio:1.6/1;margin:0 -8px}
+  .map-card{position:relative;left:auto!important;top:auto!important;width:auto;margin-top:12px;display:none}
+  .map-card.show{display:block}
+  .pf{grid-template-columns:1fr}
+  .team-row{grid-template-columns:1fr 1fr;gap:36px 0}
+  .team-row div:nth-child(3){padding-left:0;border-left:0}
+  .case-row,.news-grid{grid-template-columns:1fr 1fr}
+  .video{grid-template-columns:1fr}
+  .video .thumb .shade{background:linear-gradient(0deg,#070A14,transparent 40%)}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .newsletter .box{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot .brand{grid-column:1/-1}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .nav{top:10px}.nav-in{padding:0 10px}
+  .nav-bar{padding:0 6px 0 18px;height:58px}
+  .nav-cta .btn{display:none}
+  .menu-btn{width:46px;height:46px}
+  .logo img{height:22px}
+  .hero{padding:420px 0 90px;justify-content:flex-end;min-height:0}
+  .hero-media{left:0;bottom:auto;height:500px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .hero-media img{object-position:74% 40%}
+  .hero-shade{background:linear-gradient(0deg,var(--bg) 30%,rgba(5,7,13,.6) 48%,rgba(5,7,13,.15) 72%),linear-gradient(180deg,rgba(5,7,13,.55),transparent 25%)}
+  .hero .ctas .btn{flex:none}
+  .hero h1{font-size:46px}
+  .hero .lede{font-size:16.5px}
+  .hero .ctas .btn{flex:1;justify-content:center;padding:0 18px}
+  .hero-foot{bottom:22px}
+  .logos{padding:26px 0}
+  .logos .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+  .logos p{max-width:none}
+  .marquee{width:100%}
+  .track img{height:60px}
+  .sec{padding:92px 0}
+  .head{margin-bottom:38px}
+  .stat{padding:40px 16px 36px}
+  .stat .k{font-size:14px;margin-top:12px}
+  .stat .k br{display:none}
+  .svc-list button{padding:18px 2px;gap:14px}
+  .svc-list .go{display:none}
+  .svc-stage{min-height:430px;border-radius:22px}
+  .svc-info{padding:24px 22px 24px}
+  .chips li{font-size:12.5px;padding:6px 11px}
+  .pf-card{min-height:340px;padding:26px;border-radius:22px}
+  .team-row{margin-top:40px}
+  .team-row div{padding:0 0 0 18px}
+  .team-row span{font-size:14px}
+  .pf-card{min-height:320px}
+  .case-row,.news-grid{grid-template-columns:1fr}
+  .map-wrap{aspect-ratio:auto;height:auto}
+  #map{position:relative;height:auto;aspect-ratio:1.6/1}
+  .map-foot{flex-direction:column;align-items:flex-start;gap:18px}
+  .legend{gap:16px;font-size:13px}
+  .qx .mark{font-size:100px;height:46px}
+  .qx blockquote{min-height:0;font-size:27px}
+  .q-foot{flex-direction:column;align-items:flex-start;margin-top:32px}
+  .q-nav{width:100%}
+  .q-count{margin-right:auto}
+  .video{border-radius:22px}
+  .video .txt{padding:8px 22px 30px}
+  .video .thumb{min-height:280px}
+  .video .play{width:70px;height:70px;margin:-35px 0 0 -35px}
+  .cta{padding:330px 0 80px}
+  .newsletter{padding:56px 0}
+  .newsletter .box{padding:28px 22px;border-radius:22px}
+  .nl-form{flex-direction:column;border-radius:22px}
+  .nl-form input{height:48px}
+  .foot-bottom{flex-direction:column}
+  .concept-tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="concept-tag"><i></i>Concept A · Murmuration</div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <div class="nav-bar">
+      <a class="logo" href="#"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt="Profinch"></a>
+      <nav class="nav-links">
+        <a href="#services">Consulting</a>
+        <a href="#">Atumverse</a>
+        <a href="#cases">Clients</a>
+        <a href="#firsts">Track record</a>
+        <a href="#news">Newsroom</a>
+        <a href="#">Company</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-blue" href="#contact">Talk to an expert <span class="arr">→</span></a>
+        <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+    <div class="mob-menu">
+      <a href="#services">Consulting</a><a href="#">Atumverse</a><a href="#cases">Clients</a><a href="#firsts">Track record</a><a href="#news">Newsroom</a><a href="#contact">Talk to an expert</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-media" aria-hidden="true"><img src="img/hero.jpg" alt=""></div>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <h1>We take banks live. <b>Anywhere.</b></h1>
+    <p class="lede">Profinch implements, integrates and runs Oracle core, digital, risk and insurance platforms for financial institutions in 60+ countries.</p>
+    <div class="ctas">
+      <a class="btn btn-blue" href="#contact">Talk to an expert <span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="hero-foot"><div class="wrap"><span class="scroll"><i></i>Scroll</span></div></div>
+</section>
+
+<div class="logos">
+  <div class="wrap">
+    <p>Trusted by 170+ institutions, including</p>
+    <div class="marquee"><div class="track" id="track">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/08/Website_Client-Testimonials_Logos_Mashreq-150x150.png" alt="Mashreq">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/ABSA-Bank-150x150.png" alt="Absa">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/Apexbank-150x150.png" alt="Apex Bank">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/bankmed-logo2-150x150.png" alt="Bankmed">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/NCB-Bank-150x150.png" alt="NCB">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/Al-Andalus-Bank-150x150.png" alt="Al Andalus Bank">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/TISA-150x150.png" alt="TISA">
+    </div></div>
+  </div>
+</div>
+
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="stat-row">
+      <div class="stat lead" style="--c:var(--l-blue);--g:rgba(30,123,196,.9)"><div class="v" data-n="12"></div><div class="k">years of simplifying <br>fintech</div></div>
+      <div class="stat" style="--c:var(--l-purple);--g:rgba(132,48,143,.9)"><div class="v" data-n="170"></div><div class="k">clients across banking, <br>insurance and enterprise</div></div>
+      <div class="stat" style="--c:var(--l-red);--g:rgba(224,50,60,.8)"><div class="v" data-n="60"></div><div class="k">countries served <br>on five continents</div></div>
+      <div class="stat" style="--c:var(--l-blue);--g:rgba(30,123,196,.9)"><div class="v" data-n="650"></div><div class="k">experts in consulting <br>and delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec services lit edge" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>One <b>accountable</b> partner.</h2>
+    </div>
+    <div class="svc">
+      <ol class="svc-list rv" id="svc-list">
+        <li><button><span class="n">01</span><span class="t">Core banking transformation</span><span class="go">→</span></button></li>
+        <li><button><span class="n">02</span><span class="t">Digital banking &amp; payments</span><span class="go">→</span></button></li>
+        <li><button><span class="n">03</span><span class="t">Risk, compliance &amp; analytics</span><span class="go">→</span></button></li>
+        <li><button><span class="n">04</span><span class="t">Insurance platforms</span><span class="go">→</span></button></li>
+        <li><button><span class="n">05</span><span class="t">Oracle Cloud for the enterprise</span><span class="go">→</span></button></li>
+        <li><button><span class="n">06</span><span class="t">Infrastructure &amp; managed services</span><span class="go">→</span></button></li>
+      </ol>
+      <div class="svc-stage rv d1">
+        <div class="glow" style="background:radial-gradient(60% 55% at 78% 38%,rgba(30,123,196,.45),transparent 70%)"></div>
+        <div class="glow" style="background:radial-gradient(60% 55% at 78% 38%,rgba(132,48,143,.5),transparent 70%)"></div>
+        <div class="glow" style="background:radial-gradient(60% 55% at 78% 38%,rgba(224,50,60,.4),transparent 70%)"></div>
+        <canvas id="conv" aria-hidden="true"></canvas>
+        <div class="svc-info" id="svc-info">
+          <h3 id="svc-h"></h3>
+          <p id="svc-p"></p>
+          <ul class="chips" id="svc-chips"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec firsts lit" id="firsts">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>60+ countries. <b>Including the hard ones.</b></h2>
+      <p>Frontier markets, new regulators, first-of-their-kind releases. When a bank needs something done for the first time, it tends to call Profinch.</p>
+    </div>
+    <div class="map-wrap rv"><canvas id="map" aria-label="Map of Profinch delivery hubs and client markets"></canvas><div class="map-card" id="map-card"></div></div>
+    <div class="map-foot rv">
+      <div class="legend"><span><i style="background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)"></i>Delivery hub</span><span><i style="background:#5DA9E9"></i>Client market</span><span><i style="background:#FF6B73;box-shadow:0 0 0 4px rgba(255,107,115,.2)"></i>A Profinch first</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec people lit edge">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>650+ experts. <b>One formation.</b></h2>
+    </div>
+    <div class="pf">
+      <div class="pf-card pro rv"><span class="light" aria-hidden="true"></span><span class="word">Pro</span><div class="txt"><b>Expertise &amp; professionalism</b><span>The pillars that hold the organisation together, on every programme.</span></div></div>
+      <div class="pf-card finch rv d1"><span class="light" aria-hidden="true"></span><span class="word">finch</span><div class="txt"><b>Agility &amp; flow</b><span>A colourful songbird: fast, streamlined, and never flying alone.</span></div></div>
+    </div>
+    <div class="team-row rv">
+      <div style="--c:var(--l-blue)"><b>450<em>+</em></b><span>people in delivery, on site and offshore</span></div>
+      <div style="--c:var(--l-purple)"><b>200<em>+</em></b><span>FLEXCUBE experts</span></div>
+      <div style="--c:var(--l-red)"><b>100<em>+</em></b><span>digital banking experts</span></div>
+      <div style="--c:var(--l-blue)"><b>50<em>+</em></b><span>risk &amp; compliance specialists</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cases lit edge" id="cases">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>From Tier I banks to <b>day-one challengers.</b></h2>
+      <p>Programmes that changed how institutions serve millions of customers.</p>
+    </div>
+    <div class="case-row">
+      <a class="case rv" href="#"><div class="art"><canvas data-seed="1"></canvas><span class="tag"><img src="https://flagcdn.com/w40/ae.png" alt="">UAE</span></div><div class="body"><span class="client">Mashreq</span><h3>Corporate and digital banking rebuilt for the oldest private bank in the UAE</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+      <a class="case rv d1" href="#"><div class="art"><canvas data-seed="2"></canvas><span class="tag"><img src="https://flagcdn.com/w40/kw.png" alt="">Kuwait</span></div><div class="body"><span class="client">Gulf Bank</span><h3>One omni-channel front for retail and corporate customers</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+      <a class="case rv d2" href="#"><div class="art"><canvas data-seed="3"></canvas><span class="tag"><img src="https://flagcdn.com/w40/gb.png" alt="">United Kingdom</span></div><div class="body"><span class="client">W1TTY</span><h3>Containerised core banking on hybrid AWS + OCI cloud</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+      <a class="case rv d3" href="#"><div class="art"><canvas data-seed="4"></canvas><span class="tag"><img src="https://flagcdn.com/w40/tz.png" alt="">Tanzania</span></div><div class="body"><span class="client">NMB Bank</span><h3>Live on Oracle FLEXCUBE 14.7, the latest core release</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+    </div>
+    <div class="foot-link rv"><a class="btn btn-ghost" href="#">All client stories <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<section class="sec quotes-sec lit edge">
+  <div class="wrap">
+    <div class="qx rv" id="qx">
+      <div class="swapper" id="q-swap">
+        <span class="mark">“</span>
+        <blockquote id="q-text"></blockquote>
+      </div>
+      <div class="q-foot">
+        <div class="q-who swapper" id="q-who"></div>
+        <div class="q-nav">
+          <span class="q-count" id="q-count"></span>
+          <button class="q-arrow" id="q-prev" aria-label="Previous quote"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="q-arrow" id="q-next" aria-label="Next quote"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec video-sec">
+  <div class="wrap">
+    <div class="video rv">
+      <div class="thumb" role="button" tabindex="0" aria-label="Play client video">
+        <img src="img/testimonial.jpg" alt="">
+        <div class="shade"></div>
+        <span class="dur">2:14</span>
+        <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </div>
+      <div class="txt">
+        <small><i></i>Client story · video</small>
+        <h3>“They worked like part of our own team, <b>from design to go-live.</b>”</h3>
+        <div class="who"><span class="av">CB</span><div>Chief Information Officer<span>Client bank · Africa</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec news-sec lit edge" id="news">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>News &amp; <b>insights.</b></h2>
+      <a class="btn btn-ghost" href="https://www.profinch.com/newsroom/">Visit the newsroom <span class="arr">→</span></a>
+    </div>
+    <div class="news-grid">
+      <a class="news rv" href="https://www.profinch.com/newsroom/uzbekistans-first-islamic-banking-licence-open-bank/"><div class="ph"><img src="img/news-1.jpg" alt=""></div><div class="body"><div class="meta"><b>Customer</b>29 Oct</div><h3>Uzbekistan's first Islamic banking licence: Profinch supports Open Bank</h3><span class="rm">Read more <span class="arr">→</span></span></div></a>
+      <a class="news rv d1" href="https://www.profinch.com/newsroom/salmon-bank-philippines-bsp-regulatory-reporting-efficiency/"><div class="ph"><img src="img/news-2.jpg" alt=""></div><div class="body"><div class="meta"><b>Customer</b>11 Nov</div><h3>Salmon Bank Philippines enhances BSP regulatory reporting efficiency</h3><span class="rm">Read more <span class="arr">→</span></span></div></a>
+      <a class="news rv d2" href="https://www.profinch.com/newsroom/profinch-executive-forum-with-ethiopian/"><div class="ph"><img src="img/news-3.jpg" alt=""></div><div class="body"><div class="meta"><b>Event</b>20 Nov</div><h3>Profinch Executive Forum with Ethiopian banking leaders</h3><span class="rm">Read more <span class="arr">→</span></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <canvas id="lines" aria-hidden="true"></canvas>
+  <div class="wrap rv">
+    <h2>Planning your next transformation? <b>Let's map the route.</b></h2>
+    <p>A complimentary consultation with the people who take banks live, every time.</p>
+    <a class="btn btn-blue" href="#">Talk to an expert <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="wrap rv">
+    <div class="box">
+      <div><h3>Insights for <b>banking leaders.</b></h3><p>Go-lives, regulation and what's next in Oracle banking. Once a month, no noise.</p></div>
+      <div>
+        <form class="nl-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+          <input type="email" placeholder="Work email" aria-label="Work email" required>
+          <button class="btn btn-blue" type="submit">Subscribe</button>
+        </form>
+        <div class="nl-note">You can unsubscribe at any time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt="Profinch"><p>Building <b>Adaptable</b> Enterprise for banks, insurers and enterprises worldwide.</p></div>
+      <div><h4>Consulting</h4><ul><li><a href="#">Core banking</a></li><li><a href="#">Digital banking</a></li><li><a href="#">Risk &amp; compliance</a></li><li><a href="#">Insurance</a></li><li><a href="#">Oracle Cloud</a></li></ul></div>
+      <div><h4>Platform</h4><ul><li><a href="#">Atumverse</a></li><li><a href="#">Regulatory reporting</a></li><li><a href="#">Enterprise AI</a></li><li><a href="#">Data &amp; analytics</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Clients</a></li><li><a href="#">Careers</a></li><li><a href="#">Newsroom</a></li><li><a href="#">Partners</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#">Client stories</a></li><li><a href="#">Blogs</a></li><li><a href="#">Whitepapers</a></li><li><a href="#">Webinars</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Profinch Solutions</span><div class="offices"><span><i style="background:var(--blue)"></i>India</span><span><i style="background:var(--red)"></i>UAE</span><span><i style="background:var(--l-purple)"></i>Singapore</span></div></div>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL = [[93,169,233],[176,111,208],[255,107,115]]; // light blue, purple, red for dark grounds
+const mix = (a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+const palAt = u => u<.5 ? mix(PAL[0],PAL[1],u*2) : mix(PAL[1],PAL[2],(u-.5)*2);
+function fit(cv){ const r=cv.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2); cv.width=r.width*dpr; cv.height=r.height*dpr; const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); return [r.width,r.height,c]; }
+function onScreen(el,cb){ new IntersectionObserver(e=>cb(e[0].isIntersecting)).observe(el); }
+
+/* ── Convergence lines (services stage + CTA) ───────────────────── */
+function convergence(cv,o){
+  let W,H,c,t=0,vis=true;
+  const st={fx:o.fx,fy:o.fy,tfx:o.fx,tfy:o.fy,hue:o.hue||0,thue:o.hue||0};
+  function size(){[W,H,c]=fit(cv)}
+  function bez(p0,p1,p2,u){const v=1-u; return [v*v*p0[0]+2*v*u*p1[0]+u*u*p2[0], v*v*p0[1]+2*v*u*p1[1]+u*u*p2[1]]}
+  function draw(){
+    t+=reduce?0:.01;
+    st.fx+=(st.tfx-st.fx)*.05; st.fy+=(st.tfy-st.fy)*.05; st.hue+=(st.thue-st.hue)*.05;
+    c.clearRect(0,0,W,H);
+    const mob=W<700, n=mob?Math.round(o.lines*.6):o.lines;
+    const F=[(mob&&o.mfx?o.mfx:st.fx)*W, (mob&&o.mfy?o.mfy:st.fy)*H], fade=mob?0:(o.fade||0);
+    c.globalCompositeOperation='lighter';
+    for(let i=0;i<n;i++){
+      const s=i/(n-1), y0=H*(-.15+(mob&&o.mfy?.5:1.3)*s);
+      const P0=[-10,y0], C1=[F[0]*.55, y0*.45+F[1]*.55+Math.sin(t+i*.35)*H*.03], end=[W+10, F[1]+(s-.5)*H*(o.out||.35)];
+      const C2=[F[0]+(W-F[0])*.5, F[1]+(s-.5)*H*(o.out||.35)*.3];
+      const u=(s+st.hue)%1, [r,g,b]=palAt(u);
+      const gr=c.createLinearGradient(0,0,W,0);
+      gr.addColorStop(0,`rgba(${r},${g},${b},0)`); gr.addColorStop(Math.min(.95,fade+.02),`rgba(${r},${g},${b},0)`);
+      gr.addColorStop(Math.min(.98,Math.max(fade+.05,st.fx-.02)),`rgba(${r},${g},${b},.55)`);
+      gr.addColorStop(1,`rgba(${r},${g},${b},.12)`);
+      c.strokeStyle=gr; c.lineWidth=1; c.globalAlpha=.35+.45*Math.abs(s-.5)*2;
+      c.beginPath(); c.moveTo(...P0); c.quadraticCurveTo(...C1,...F); c.quadraticCurveTo(...C2,...end); c.stroke();
+      // a pulse of light running toward the focal point
+      const pu=((t*.18+i*.618)%1);
+      if(pu>fade+.1 && i%2===0){
+        const [x,y]=bez(P0,C1,F,pu), [x2,y2]=bez(P0,C1,F,Math.max(0,pu-.05));
+        const pg=c.createLinearGradient(x2,y2,x,y); pg.addColorStop(0,`rgba(${r},${g},${b},0)`); pg.addColorStop(1,'rgba(255,255,255,.9)');
+        c.globalAlpha=.9; c.strokeStyle=pg; c.lineWidth=1.6; c.beginPath(); c.moveTo(x2,y2); c.lineTo(x,y); c.stroke();
+      }
+    }
+    c.globalAlpha=1;
+    const fg=c.createRadialGradient(F[0],F[1],0,F[0],F[1],mob?60:110);
+    fg.addColorStop(0,'rgba(255,255,255,.55)'); fg.addColorStop(.15,'rgba(176,111,208,.3)'); fg.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=fg; c.beginPath(); c.arc(F[0],F[1],mob?60:110,0,6.29); c.fill();
+    c.globalCompositeOperation='source-over';
+  }
+  size(); addEventListener('resize',size); onScreen(cv,v=>vis=v);
+  (function loop(){ if(vis) draw(); if(!reduce) requestAnimationFrame(loop); })(); if(reduce) draw();
+  return {set(fx,fy,h){st.tfx=fx;st.tfy=fy;st.thue=h; if(reduce){st.fx=fx;st.fy=fy;st.hue=h;draw();}}};
+}
+
+/* services */
+const SVC=[
+  {h:'Core banking transformation',p:'Greenfield, migration or upgrade on Oracle FLEXCUBE, delivered phase by phase or big-bang.',c:['Oracle FLEXCUBE','Migration','Upgrade','Islamic banking'],g:0,f:[.74,.32]},
+  {h:'Digital banking & payments',p:'Retail and corporate journeys on OBDX, OBPay and open APIs, integrated with any core.',c:['OBDX','OBPay','Open APIs','Corporate onboarding'],g:1,f:[.7,.44]},
+  {h:'Risk, compliance & analytics',p:'AML, KYC, fraud, IFRS 9 and regulatory reporting on OFSAA, across jurisdictions.',c:['OFSAA','AML & KYC','IFRS 9','Regulatory reporting'],g:2,f:[.76,.36]},
+  {h:'Insurance platforms',p:'Life, health, P&C and motor on one policy platform, from new business to claims.',c:['Life & health','P&C','Motor','Claims'],g:1,f:[.68,.3]},
+  {h:'Oracle Cloud for the enterprise',p:'Finance, EPM, supply chain and HCM on Oracle Fusion, with ready accelerators.',c:['Fusion ERP','EPM','Supply chain','HCM'],g:0,f:[.73,.42]},
+  {h:'Infrastructure & managed services',p:'Cloud, disaster recovery, DBA and round-the-clock support that keeps the bank running.',c:['Cloud','Disaster recovery','DBA','24/7 support'],g:2,f:[.7,.34]},
+];
+const svcConv=convergence(document.getElementById('conv'),{lines:64,fx:.74,fy:.32,fade:.0,out:.5});
+const svcItems=[...document.querySelectorAll('#svc-list li')], glows=[...document.querySelectorAll('.svc-stage .glow')];
+const svcInfo=document.getElementById('svc-info'); let svcI=-1, svcTimer;
+function pickSvc(i,user){
+  if(i===svcI) return; svcI=i; const s=SVC[i], first=!svcInfo.dataset.ready;
+  svcItems.forEach((li,k)=>{li.classList.remove('on'); li.style.setProperty('--c',['var(--l-blue)','var(--l-purple)','var(--l-red)'][SVC[k].g]); if(k===i){void li.offsetWidth; li.classList.add('on')}});
+  glows.forEach((g,k)=>g.classList.toggle('on',k===s.g));
+  svcConv.set(s.f[0],s.f[1],i*.17);
+  const fill=()=>{ document.getElementById('svc-h').textContent=s.h; document.getElementById('svc-p').textContent=s.p;
+    document.getElementById('svc-chips').innerHTML=s.c.map(x=>`<li>${x}</li>`).join(''); svcInfo.classList.remove('swap'); };
+  if(first){svcInfo.dataset.ready=1; fill();} else {svcInfo.classList.add('swap'); setTimeout(fill,300);}
+  clearTimeout(svcTimer); if(!reduce) svcTimer=setTimeout(()=>{svcI===i&&pickSvc((i+1)%SVC.length)}, user?12000:7000);
+}
+svcItems.forEach((li,i)=>{ li.querySelector('button').addEventListener('click',()=>{svcI=-1;pickSvc(i,true)}); li.addEventListener('mouseenter',()=>{ if(matchMedia('(hover:hover)').matches) pickSvc(i,true) }); });
+pickSvc(0);
+
+convergence(document.getElementById('lines'),{lines:90,fx:.8,fy:.5,mfx:.72,mfy:.2,fade:.38,out:.18,hue:0});
+
+/* ── Pro / finch art ─────────────────────────────────────────────── */
+
+/* ── Case art: contour lines over a coloured glow ──────────────────── */
+function caseArt(cv){
+  const seed=+cv.dataset.seed; const [w,h,c]=fit(cv); if(!w) return;
+  let s=seed*7919; const rnd=()=>{s=(s*9301+49297)%233280; return s/233280};
+  c.fillStyle='#0A0F1C'; c.fillRect(0,0,w,h);
+  const order=[[0,1,2],[2,1,0],[1,0,2],[0,2,1]][seed%4];
+  order.forEach((k,j)=>{ const [R,G,B]=[[30,123,196],[132,48,143],[224,50,60]][k];
+    const x=w*(.15+rnd()*.8), y=h*(.1+rnd()*.9), rad=w*(.4+rnd()*.3);
+    const g=c.createRadialGradient(x,y,0,x,y,rad); g.addColorStop(0,`rgba(${R},${G},${B},${.7-j*.15})`); g.addColorStop(1,`rgba(${R},${G},${B},0)`);
+    c.fillStyle=g; c.fillRect(0,0,w,h); });
+  const cx=w*(.3+rnd()*.5), cy=h*(.35+rnd()*.4), f1=2+Math.floor(rnd()*3), f2=3+Math.floor(rnd()*3), p1=rnd()*6, p2=rnd()*6;
+  for(let i=1;i<=22;i++){
+    const base=i*w*.032; c.beginPath();
+    for(let k=0;k<=120;k++){ const a=k/120*6.2832, r=base*(1+.18*Math.sin(a*f1+p1+i*.12)+.1*Math.sin(a*f2+p2-i*.08));
+      const x=cx+Math.cos(a)*r*1.25, y=cy+Math.sin(a)*r*.8; k?c.lineTo(x,y):c.moveTo(x,y); }
+    c.strokeStyle=`rgba(255,255,255,${.08+.22*(1-i/22)})`; c.lineWidth=1; c.stroke();
+  }
+}
+function drawStatic(){ document.querySelectorAll('.case canvas').forEach(caseArt); }
+drawStatic(); let rz; addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(drawStatic,150)});
+
+/* nav */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>20),{passive:true});
+document.getElementById('menu-btn').onclick=()=>nav.classList.toggle('open');
+document.querySelectorAll('.mob-menu a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+const tr=document.getElementById('track'); tr.innerHTML += tr.innerHTML;
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); }),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* stats odometer */
+document.querySelectorAll('.stat .v').forEach(v=>{
+  const n=v.dataset.n; v.innerHTML='';
+  [...n].forEach(()=>{ const dg=document.createElement('span'); dg.className='dg'; const st=document.createElement('span'); st.className='strip';
+    let h=''; for(let r=0;r<3;r++) for(let d=0;d<10;d++) h+=`<span>${d}</span>`; st.innerHTML=h; dg.appendChild(st); v.appendChild(dg); });
+  v.insertAdjacentHTML('beforeend','<span class="plus">+</span>');
+});
+const statsEl=document.getElementById('stats');
+new IntersectionObserver((es,obs)=>{ if(!es[0].isIntersecting) return; obs.disconnect(); statsEl.classList.add('go');
+  statsEl.querySelectorAll('.stat').forEach((stat,si)=>{ const v=stat.querySelector('.v'), n=v.dataset.n;
+    v.querySelectorAll('.strip').forEach((st,k)=>{ st.style.transitionDelay=(reduce?0:si*.12+k*.08)+'s'; st.style.transitionDuration=reduce?'0s':''; st.style.transform=`translateY(-${20+ +n[k]}em)`; });
+    v.querySelectorAll('.dg').forEach((dg,k)=>{ const m=document.createElement('span'); m.textContent=n[k]; m.style.cssText='position:absolute;visibility:hidden'; v.appendChild(m); const w=m.getBoundingClientRect().width; m.remove(); dg.style.transitionDelay=(reduce?0:si*.12+k*.08+.4)+'s'; dg.style.width=w+'px'; });
+    v.querySelector('.plus').style.transitionDelay=(si*.12+1.2)+'s'; });
+},{threshold:.4}).observe(statsEl);
+
+/* quotes */
+const QUOTES=[
+  {q:"Profinch's deep domain expertise and implementation prowess will be critical in transforming our corporate and digital banking landscape.",n:'Mohamed Abdel Hamid Abdel-Razek',r:'Group Head of Technology, Transformation & Information, Mashreq',l:'https://www.profinch.com/wp-content/uploads/2024/08/Website_Client-Testimonials_Logos_Mashreq-150x150.png',c:'var(--l-blue)'},
+  {q:"Very professional and diligent in their efforts to ensure a smooth and timely go-live.",n:'Bakhrom Numonov',r:'Chairman of the Board, Apex Bank, Uzbekistan',l:'https://www.profinch.com/wp-content/uploads/2024/07/Apexbank-150x150.png',c:'var(--l-purple)'},
+  {q:"We decided on Profinch and haven't looked back. The team is enthusiastic, innovative and determined to support.",n:'Bakhtovar Yusufi',r:'Deputy CIO, Orienbank, Tajikistan',a:'OB',c:'var(--l-red)'}
+];
+const qx=document.getElementById('qx'), qSwap=document.getElementById('q-swap'), qWho=document.getElementById('q-who'); let qI=-1;
+function pickQ(i){
+  i=(i+QUOTES.length)%QUOTES.length; const first=qI<0; qI=i; const d=QUOTES[i];
+  const fill=()=>{
+    qx.style.setProperty('--c',d.c);
+    document.getElementById('q-text').textContent=d.q;
+    qWho.innerHTML=`<span class="lg${d.a?' av':''}">${d.a?d.a:`<img src="${d.l}" alt="">`}</span><div><b>${d.n}</b><span>${d.r.replace(/&/g,'&amp;')}</span></div>`;
+    document.getElementById('q-count').innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> / ${String(QUOTES.length).padStart(2,'0')}`;
+    qSwap.classList.remove('swap'); qWho.classList.remove('swap');
+  };
+  if(first) fill(); else { qSwap.classList.add('swap'); qWho.classList.add('swap'); setTimeout(fill,reduce?0:350); }
+}
+document.getElementById('q-prev').onclick=()=>pickQ(qI-1);
+document.getElementById('q-next').onclick=()=>pickQ(qI+1);
+pickQ(0);
+
+
+/* ── Presence map: dotted world, hubs, client markets, firsts ─────── */
+const HUBS=[{n:'Bengaluru',p:[77.6,12.97]},{n:'Dubai',p:[55.3,25.2]},{n:'Singapore',p:[103.8,1.35]}];
+// client markets mentioned on this page; extend with the full 60+ list
+const MARKETS=['784','414','826','834','682','566','788','860','762','608','231','356'];
+const FIRSTS=[
+  {c:'Saudi Arabia',y:'2024',t:'First partner-led OFSAA implementation in the Kingdom.',p:[45,24],f:'sa',k:'#5DA9E9'},
+  {c:'Nigeria',y:'2023',t:'First multi-country OFSAA rollout, across 10+ countries for one bank.',p:[8,9.5],f:'ng',k:'#B06FD0'},
+  {c:'Tunisia',y:'2022',t:'First core and digital transformation in Francophone North Africa.',p:[9.5,34],f:'tn',k:'#FF6B73'},
+  {c:'United Kingdom',y:'2021',t:'First Oracle implementation on hybrid AWS + OCI cloud.',p:[-1.5,52.5],f:'gb',k:'#5DA9E9'},
+  {c:'Uzbekistan',y:'Core banking',t:'First Oracle FLEXCUBE core banking implementation in the country.',p:[64,41.5],f:'uz',k:'#B06FD0'},
+];
+let fSel=-1, fT=performance.now();
+const mapCard=document.getElementById('map-card');
+let placeCard=()=>{};
+function selFirst(i){
+  if(i===fSel) return; fSel=i; fT=performance.now();
+  if(i<0){ mapCard.classList.remove('show'); return; }
+  const f=FIRSTS[i]; mapCard.style.setProperty('--c',f.k);
+  mapCard.innerHTML=`<div class="r1"><img src="https://flagcdn.com/w80/${f.f}.png" alt=""><b>${f.c}</b><em>${f.y}</em></div><p>${f.t}</p>`;
+  placeCard(); mapCard.classList.add('show');
+}
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/+esm'),
+  import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r=>r.json())
+]).then(([geo,topo,world])=>{
+  const all=topo.feature(world,world.objects.countries).features.filter(f=>f.id!=='010');
+  const served=all.filter(f=>MARKETS.includes(f.id));
+  const land={type:'FeatureCollection',features:all};
+  const cv=document.getElementById('map'); let W,H,c,dots=[],proj,vis=true;
+  function build(){
+    [W,H,c]=fit(cv);
+    proj=geo.geoNaturalEarth1().fitExtent([[4,4],[W-4,H-4]],{type:'Sphere'});
+    proj.scale(proj.scale()*1.1).translate([W*.5,H*.56]);   // crop the poles a little
+    const step=W<700?6:Math.max(7,W/170); dots=[];
+    for(let y=step/2;y<H;y+=step) for(let x=step/2;x<W;x+=step){
+      const ll=proj.invert([x,y]); if(!ll||!isFinite(ll[0])) continue;
+      if(!geo.geoContains(land,ll)) continue;
+      const m=served.some(f=>geo.geoContains(f,ll));
+      dots.push({x,y,m,ph:Math.random()*6.28,u:(x/W)});
+    }
+    placeCard();
+  }
+  placeCard=()=>{ if(!proj||W<700||fSel<0) return; const [x,y]=proj(FIRSTS[fSel].p);
+    const left = x+24+290>W ? x-24-290 : x+24; mapCard.style.left=left+'px'; mapCard.style.top=Math.max(0,Math.min(H-150,y-40))+'px'; };
+  function draw(now){
+    if(!vis) return; c.clearRect(0,0,W,H);
+    const r=W<700?1.2:Math.max(1.5,W/820), tt=now/1000, k=W<700?.55:1;
+    for(const d of dots){
+      if(d.m){ const a=.75+.25*Math.sin(tt*1.4+d.ph);
+        c.fillStyle=`rgba(93,169,233,${a})`; c.beginPath(); c.arc(d.x,d.y,r*1.45,0,6.283); c.fill(); }
+      else { c.fillStyle='rgba(190,205,230,.26)'; c.beginPath(); c.arc(d.x,d.y,r*1.1,0,6.283); c.fill(); }
+    }
+    c.lineWidth=1;
+    HUBS.forEach(h=>{ const [hx,hy]=proj(h.p);
+      const pr=(tt*.5)%1; c.beginPath(); c.arc(hx,hy,(5+pr*22)*k,0,6.283); c.strokeStyle=`rgba(255,255,255,${(1-pr)*.6})`; c.stroke();
+      c.beginPath(); c.arc(hx,hy,4.5*k,0,6.283); c.fillStyle='#fff'; c.fill(); });
+    FIRSTS.forEach((f,i)=>{ const [x,y]=proj(f.p), on=i===fSel;
+      { const pr=((now-(on?fT:i*320))/(on?1600:2600))%1; c.beginPath(); c.arc(x,y,(7+pr*(on?30:16))*k,0,6.283); c.strokeStyle=`rgba(255,107,115,${(1-pr)*(on?.9:.45)})`; c.lineWidth=1.6; c.stroke(); }
+      c.beginPath(); c.arc(x,y,(on?7:4.5)*k,0,6.283); c.fillStyle='#FF6B73'; c.fill();
+      if(on){ c.beginPath(); c.arc(x,y,2.6*k,0,6.283); c.fillStyle='#fff'; c.fill(); } });
+  }
+  // hover (or tap) a red pin to read what was first there
+  function hit(e){ const b=cv.getBoundingClientRect(), mx=e.clientX-b.left, my=e.clientY-b.top, R=W<700?16:20;
+    let best=-1,bd=R*R; FIRSTS.forEach((f,i)=>{const [x,y]=proj(f.p), d=(x-mx)**2+(y-my)**2; if(d<bd){bd=d;best=i}}); return best; }
+  cv.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; const i=hit(e); cv.classList.toggle('hot',i>=0); selFirst(i); });
+  cv.addEventListener('pointerleave',()=>{ cv.classList.remove('hot'); selFirst(-1); });
+  cv.addEventListener('click',e=>{ const i=hit(e); selFirst(i===fSel?-1:i); });
+  build(); let rt; addEventListener('resize',()=>{clearTimeout(rt); rt=setTimeout(build,150)});
+  onScreen(cv,v=>vis=v);
+  (function loop(now){ draw(now||0); if(!reduce) requestAnimationFrame(loop); })();
+}).catch(err=>console.warn('map failed',err));
+</script>
+</body>
+</html>

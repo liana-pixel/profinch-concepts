@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profinch — Concept B · Formation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --grey:#F3F5F8;
+  --line:#E2E7EE;
+  --ink:#0B1828;
+  --ink-2:#334155;
+  --muted:#6B7686;
+  --slate:#5E6E86;
+  --blue:#1E7BC4; --blue-d:#1868A8; --blue-t:#EAF3FA;
+  --red:#E0323C;  --red-t:#FBEDEE;
+  --purple:#84308F; --purple-t:#F4ECF5;
+  --l-blue:#5DA9E9; --l-purple:#B06FD0; --l-red:#FF6B73;
+  --night:#07101C; --night-2:#0E1A2B; --night-line:#1C2A3D;
+  --grad:linear-gradient(100deg,#1E7BC4 0%,#7B3EA5 52%,#E0323C 100%);
+  --grad-soft:linear-gradient(135deg,#EAF3FA 0%,#F4ECF5 55%,#FBEDEE 100%);
+  --radius:20px;
+  --max:1240px;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input{font:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.03}
+h2{font-size:clamp(36px,4.8vw,62px)}
+.soft{color:var(--muted)}
+.lede{font-size:19px;color:var(--ink-2);max-width:520px}
+.sec{padding:130px 0;position:relative}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.head h2{max-width:15ch}
+.head p{color:var(--ink-2);max-width:420px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-size:15.5px;font-weight:500;transition:transform .2s,box-shadow .25s,background .2s;white-space:nowrap;border:0;cursor:pointer}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{transform:translateY(-1px);box-shadow:0 10px 26px -10px rgba(11,24,40,.55)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 12px 28px -12px rgba(30,123,196,.8)}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px #C9D1DC}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{transform:translateY(-1px)}
+.btn-ghost-d{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.btn-ghost-d:hover{background:rgba(255,255,255,.14)}
+
+/* nav */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 20px}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 10px 0 22px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s}
+.nav.scrolled .nav-bar{box-shadow:0 0 0 1px var(--line),0 12px 32px -18px rgba(11,24,40,.3)}
+.logo img{height:26px;width:auto}
+.nav-links{display:flex;gap:30px;font-size:15px;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta .btn{height:44px;padding:0 20px;font-size:14.5px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;background:var(--grey);border:0;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn span,.menu-btn span:before,.menu-btn span:after{width:16px;height:1.5px;background:var(--ink);display:block;position:relative}
+.menu-btn span:before,.menu-btn span:after{content:"";position:absolute;left:0}
+.menu-btn span:before{top:-5px}.menu-btn span:after{top:5px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:140px 0 120px;overflow:hidden;background:#fff}
+.waves{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero .wrap a{pointer-events:auto}
+.hero h1{font-size:clamp(44px,5.8vw,84px);max-width:11ch;margin-bottom:26px}
+.hero .ctas{margin-top:38px}
+
+/* logos */
+.logos{padding:10px 0}
+.logos .wrap{display:flex;align-items:center;gap:36px}
+.logos p{flex:none;color:var(--muted);font-size:15px;max-width:150px;line-height:1.35}
+.marquee{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:40px;width:max-content;animation:scroll 36s linear infinite;align-items:center}
+.track img{height:84px;width:auto;filter:grayscale(1);opacity:.6;mix-blend-mode:multiply;transition:filter .3s,opacity .3s}
+.track img:hover{filter:none;opacity:1}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* stats — stripe-like band */
+.stats{margin-top:70px;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats{overflow:hidden}
+.stats .wrap{position:relative}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stat{padding:64px 20px}
+.stat .v{font-size:clamp(52px,5.4vw,80px);font-weight:400;letter-spacing:-.055em;line-height:1;color:var(--slate);display:inline-flex;justify-content:center;height:1em;overflow:hidden}
+.stat .v .dg{display:inline-block;height:1em;overflow:hidden;margin-right:-.045em}
+.stat .v .strip{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.9s cubic-bezier(.16,.84,.22,1),filter 1.9s}
+.stat .v .strip span{height:1em;line-height:1;display:block}
+.stat .v .strip{filter:blur(3px)}
+.stats.go .stat .v .strip{filter:blur(0)}
+.stat .v .plus{opacity:0;transform:translateY(.25em);transition:opacity .6s,transform .6s;line-height:1}
+.stats.go .stat .v .plus{opacity:1;transform:none}
+.stat .k{opacity:0;transform:translateY(10px);transition:opacity .8s .3s,transform .8s .3s}
+.stats.go .stat .k{opacity:1;transform:none}
+.stats .beam{position:absolute;top:0;height:1px;width:40%;left:-40%;background:linear-gradient(90deg,transparent,rgba(30,123,196,.9),rgba(123,62,165,.9),rgba(224,50,60,.8),transparent)}
+.stats .beam.b2{top:auto;bottom:0}
+.stats.go .beam{animation:beam 2.6s cubic-bezier(.4,0,.2,1) forwards}
+.stats.go .beam.b2{animation-delay:.35s;animation-direction:normal}
+@keyframes beam{to{left:100%}}
+.stat{position:relative;cursor:default}
+.stat .v,.stat .k{transition:color .35s}
+.stat .k{margin-top:14px;color:var(--slate);font-size:17px;line-height:1.35}
+.stat:before,.stat:after{content:"";position:absolute;left:8%;right:8%;height:1.5px;background:linear-gradient(90deg,transparent,#1E7BC4 25%,#7B3EA5 55%,#E0323C 80%,transparent);opacity:0;transition:opacity .45s,left .45s,right .45s}
+.stat:before{top:0}.stat:after{bottom:0}
+.stat:hover:before,.stat:hover:after{opacity:1;left:0;right:0}
+.stat-row:not(:hover) .stat:first-child .v,.stat-row:not(:hover) .stat:first-child .k,.stat:hover .v,.stat:hover .k{color:var(--ink)}
+.stat-row:not(:hover) .stat:first-child:before,.stat-row:not(:hover) .stat:first-child:after{opacity:.55}
+
+/* services */
+.services{margin-top:110px;background:
+  radial-gradient(60% 70% at 0% 0%,rgba(30,123,196,.17),transparent 70%),
+  radial-gradient(50% 60% at 100% 30%,rgba(132,48,143,.14),transparent 70%),
+  radial-gradient(60% 60% at 70% 110%,rgba(224,50,60,.13),transparent 70%),
+  var(--grey);}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{background:rgba(255,255,255,.84);backdrop-filter:blur(10px);border-radius:var(--radius);padding:30px;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 18px 40px -28px rgba(11,24,40,.35);display:flex;flex-direction:column;gap:16px;min-height:270px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;position:relative;overflow:hidden}
+.svc:hover{transform:translateY(-6px);box-shadow:0 0 0 1px #fff,0 28px 60px -30px rgba(11,24,40,.45)}
+.svc .icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--tint,var(--blue-t))}
+.svc .icon svg{width:30px;height:30px}
+.svc h3{font-size:25px;line-height:1.12;letter-spacing:-.03em;margin-top:auto}
+.svc p{color:var(--ink-2);font-size:15.5px}
+.svc .more{position:absolute;top:30px;right:30px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--grey);transition:background .25s,color .25s,transform .25s}
+.svc:hover .more{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+
+/* firsts / globe — dark */
+.firsts{background:var(--night);color:#E8EDF3;overflow:hidden}
+.firsts:before{content:"";position:absolute;width:900px;height:900px;left:-300px;bottom:-480px;background:radial-gradient(closest-side,rgba(132,48,143,.55),transparent);pointer-events:none}
+.firsts:after{content:"";position:absolute;width:640px;height:640px;left:32%;top:-360px;background:radial-gradient(closest-side,rgba(30,123,196,.38),transparent);pointer-events:none}
+.firsts .wrap{position:relative;z-index:1}
+.firsts h2{color:#fff}
+.firsts .head p{color:#A7B2C1}
+.firsts .head{position:relative;z-index:2}
+.globe-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.globe-wrap{position:relative;width:100%;max-width:600px;aspect-ratio:1/1}
+#globe{position:relative;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#globe:active{cursor:grabbing}
+.globe-wrap .halo{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle at 60% 40%,rgba(30,123,196,.38),rgba(132,48,143,.18) 45%,transparent 70%);filter:blur(40px)}
+.firsts-list{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px}
+.first{border-radius:18px;padding:20px 22px;background:rgba(14,26,43,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);cursor:pointer;transition:background .3s,box-shadow .3s,transform .3s;position:relative;overflow:hidden}
+.first:hover{transform:translateX(4px);background:rgba(20,34,54,.8)}
+.first .row1{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.first .country{font-size:21px;font-weight:500;letter-spacing:-.02em;color:#fff}
+.first .yr{font-size:14px;color:#8E9AAB}
+.first p{position:relative;color:#B4BFCD;font-size:15.5px;max-height:0;opacity:0;transition:max-height .5s,opacity .4s,margin .4s}
+.first.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 24px 50px -28px rgba(0,0,0,.8)}
+.first.on .yr{color:var(--c)}
+.first.on p{max-height:90px;opacity:1;margin-top:6px}
+.first .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--c);width:0}
+.first.on .bar{animation:prog 5s linear forwards}
+@keyframes prog{to{width:100%}}
+
+/* people — light */
+.people{background:#fff;overflow:hidden}
+.people-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.people h2{max-width:12ch}
+.people .lede{margin-top:22px}
+.name-cards{display:flex;flex-direction:column;gap:12px}
+.name-card{border-radius:20px;padding:22px 26px;position:relative;overflow:hidden;background:var(--t);display:flex;align-items:center;gap:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.name-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -28px rgba(11,24,40,.35)}
+.name-card .word{font-size:clamp(36px,3.4vw,48px);font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--c);flex:none;min-width:2.7em}
+.name-card p{color:var(--ink-2);font-size:15.5px;line-height:1.45}
+.name-card p b{display:block;color:var(--ink);font-weight:500;font-size:16.5px;margin-bottom:2px}
+.team-row{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid var(--line)}
+.team-row div{padding:32px 24px 0 0}
+.team-row div + div{padding-left:24px;border-left:1px solid var(--line)}
+.team-row b{display:block;font-size:clamp(36px,3.4vw,48px);font-weight:400;letter-spacing:-.05em;line-height:1;color:var(--c)}
+.team-row span{display:block;margin-top:10px;color:var(--muted);font-size:15.5px;line-height:1.4}
+
+/* cases — light */
+.cases{background:var(--grey)}
+.case-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.case{border-radius:var(--radius);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.case:hover{transform:translateY(-6px);box-shadow:0 28px 56px -30px rgba(11,24,40,.4)}
+.case .art{height:200px;position:relative;overflow:hidden}
+.case .art canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.case:hover .art canvas{transform:scale(1.06)}
+.case .art .tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:5px 11px 5px 6px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);color:var(--ink)}
+.case .art .tag img{width:14px;height:10px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.case .body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.case .client{font-size:14px;color:var(--muted)}
+.case h3{font-size:21px;line-height:1.22;letter-spacing:-.02em}
+.case .rm{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:500;display:flex;gap:8px;align-items:center;color:var(--blue)}
+.cases .foot-link{margin-top:40px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.q{border-radius:var(--radius);padding:32px;background:var(--grey);display:flex;flex-direction:column;gap:24px;position:relative;transition:background .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.q:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.q:hover{background:#fff;transform:translateY(-4px)}
+.q:hover:before{opacity:1}
+.q blockquote{font-size:21px;line-height:1.38;letter-spacing:-.02em;color:var(--ink)}
+.q .mark{font-size:72px;line-height:.75;height:34px;font-weight:500}
+.q .who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:22px}
+.q .who img,.q .who .av{width:52px;height:52px;border-radius:14px;background:#fff;object-fit:contain;padding:4px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.q .who .av{display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;color:var(--purple)}
+.q .who b{font-weight:500;font-size:15px;display:block;line-height:1.3}
+.q .who span{font-size:13.5px;color:var(--muted);line-height:1.3;display:block}
+.c-blue{color:var(--blue)}.c-red{color:var(--red)}.c-purple{color:var(--purple)}
+
+/* video */
+.video-sec{padding-top:0}
+.video{display:grid;grid-template-columns:1fr 1.2fr;border-radius:28px;overflow:hidden;background:var(--night);color:#fff;position:relative;min-height:460px}
+.video:before{content:"";position:absolute;width:700px;height:700px;left:-260px;bottom:-420px;background:radial-gradient(closest-side,rgba(132,48,143,.55),transparent);pointer-events:none}
+.video:after{content:"";position:absolute;width:520px;height:520px;left:18%;top:-330px;background:radial-gradient(closest-side,rgba(30,123,196,.42),transparent);pointer-events:none}
+.video .txt{position:relative;z-index:1;padding:52px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.video .txt small{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#C7D0DC}
+.video .txt small i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(224,50,60,.25)}
+.video .txt h3{font-size:clamp(28px,3vw,42px);line-height:1.1}
+.video .who{display:flex;gap:14px;align-items:center;font-size:15px}
+.video .who .av{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-weight:500;color:var(--l-blue)}
+.video .who span{display:block;color:#A7B2C1;font-size:13.5px}
+.video .thumb{position:relative;overflow:hidden;cursor:pointer;margin:12px;border-radius:20px;z-index:1;min-height:300px}
+.video .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 35%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.video .thumb:hover img{transform:scale(1.04)}
+.video .thumb .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,16,28,.35),transparent 50%)}
+.video .play{position:absolute;left:50%;top:50%;margin:-42px 0 0 -42px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);transition:transform .3s,background .3s}
+.video .play:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.4);opacity:0}}
+.video .thumb:hover .play{transform:scale(1.08);background:var(--blue)}
+.video .dur{position:absolute;left:18px;top:18px;font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(7,16,28,.55);backdrop-filter:blur(8px);color:#fff}
+
+/* news */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.news{border-radius:var(--radius);background:#fff;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.news:hover{transform:translateY(-5px);box-shadow:0 26px 50px -30px rgba(11,24,40,.4)}
+.news .ph{height:220px;overflow:hidden}
+.news .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.news:hover .ph img{transform:scale(1.05)}
+.news .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.news .meta{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--muted)}
+.news .meta b{font-weight:500;padding:3px 10px;border-radius:999px;background:var(--grey);color:var(--ink-2)}
+.news h3{font-size:21px;line-height:1.25;letter-spacing:-.02em}
+.news .rm{margin-top:auto;font-size:14.5px;font-weight:500;display:flex;gap:8px;align-items:center}
+
+/* cta + newsletter */
+.cta{background:var(--night);color:#fff;position:relative;overflow:hidden;padding:150px 0}
+.cta .wrap{position:relative;pointer-events:none}
+.cta .wrap a{pointer-events:auto}
+.cta h2{font-size:clamp(40px,5.2vw,72px);max-width:13ch;color:#fff}
+.cta p{color:#B4BFCD;margin:24px 0 36px;font-size:18px;max-width:460px}
+.newsletter{padding:90px 0;border-bottom:1px solid var(--line)}
+.newsletter .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.newsletter h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em}
+.newsletter p{color:var(--ink-2);margin-top:10px;font-size:16.5px;max-width:420px}
+.nl-form{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 0 0 1px var(--line),0 14px 30px -22px rgba(11,24,40,.3)}
+.nl-form input{flex:1;border:0;outline:0;background:transparent;padding:0 18px;font-size:16px;min-width:0;color:var(--ink)}
+.nl-form .btn{height:48px}
+.nl-note{font-size:13px;color:var(--muted);margin-top:10px;padding-left:18px}
+
+/* footer */
+footer{padding:80px 0 40px;color:var(--ink-2);font-size:15px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.foot h4{font-size:14px;color:var(--muted);font-weight:400;margin-bottom:16px}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot a:hover{color:var(--blue)}
+.foot .brand p{margin-top:18px;color:var(--muted);max-width:30ch}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.offices{display:flex;gap:18px}
+.offices span{display:flex;align-items:center;gap:7px}
+.offices i{width:6px;height:6px;border-radius:50%;background:var(--grad)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.track{animation:none}.video .play:before{animation:none}}
+
+.concept-tag{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-size:12.5px;display:flex;gap:8px;align-items:center;opacity:.85}
+.concept-tag i{width:8px;height:8px;border-radius:50%;background:var(--grad)}
+
+@media (max-width:1060px){
+  .nav-links{display:none}
+  .menu-btn{display:flex}
+  .head{flex-direction:column;align-items:flex-start}
+  .svc-grid,.news-grid{grid-template-columns:1fr 1fr}
+  .globe-grid,.people-grid{grid-template-columns:1fr}
+  .globe-wrap{margin:0 auto;max-width:520px}
+  .newsletter .wrap{grid-template-columns:1fr}
+  .team-row{grid-template-columns:1fr 1fr;row-gap:28px}
+  .team-row div:nth-child(3){padding-left:0;border-left:0}
+  .video{grid-template-columns:1fr}
+  .case-row{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot .brand{grid-column:1/-1}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav{top:10px}.nav-in{padding:0 10px}
+  .nav-bar{padding:0 6px 0 16px;height:56px}
+  .nav-cta .btn{display:none}
+  .logo img{height:22px}
+  .hero{padding:300px 0 56px;justify-content:flex-end;min-height:0}
+  .lede{font-size:17px}
+  .hero .ctas .btn{width:100%;justify-content:center}
+  .logos .wrap{flex-direction:column;align-items:flex-start;gap:6px}
+  .logos p{max-width:none}
+  .marquee{width:100%}
+  .sec{padding:88px 0}
+  .services{margin-top:70px}
+  .head{margin-bottom:36px;gap:16px}
+  .stats{margin-top:40px}
+  .stat{padding:36px 12px}
+  .stat .k{font-size:14.5px}
+  .svc-grid,.news-grid,.case-row{grid-template-columns:1fr}
+  .svc{min-height:0}
+  .svc h3{margin-top:6px}
+  .name-card{padding:20px;gap:16px}
+  .team-row div{padding:24px 12px 0 0}
+  .team-row div + div{padding-left:12px}
+  .team-row div:nth-child(3){padding-left:0}
+  .video .txt{padding:30px 22px 10px}
+  .video .thumb{min-height:280px;margin:10px}
+  .video .play{width:68px;height:68px;margin:-34px 0 0 -34px}
+  .cta{padding:270px 0 72px}
+  .newsletter{padding:64px 0}
+  .nl-form{flex-direction:column;border-radius:20px}
+  .nl-form input{height:48px}
+  .foot-bottom{flex-direction:column}
+  .concept-tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E7BC4"/><stop offset=".55" stop-color="#7B3EA5"/><stop offset="1" stop-color="#E0323C"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="concept-tag"><i></i>Concept B · Formation</div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <div class="nav-bar">
+      <a class="logo" href="#"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt="Profinch"></a>
+      <nav class="nav-links">
+        <a href="#services">Consulting</a>
+        <a href="#">Atumverse</a>
+        <a href="#cases">Clients</a>
+        <a href="#firsts">Track record</a>
+        <a href="#news">Newsroom</a>
+        <a href="#">Company</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ink" href="#contact">Talk to an expert <span class="arr">→</span></a>
+        <button class="menu-btn" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas class="waves" id="waves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>We take banks live. Anywhere.</h1>
+    <p class="lede">Profinch implements, integrates and runs Oracle core, digital, risk and insurance platforms for financial institutions in 60+ countries.</p>
+    <div class="ctas"><a class="btn btn-blue" href="#contact">Talk to an expert <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<div class="logos">
+  <div class="wrap">
+    <p>Trusted by 170+ institutions, including</p>
+    <div class="marquee"><div class="track" id="track">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/08/Website_Client-Testimonials_Logos_Mashreq-150x150.png" alt="Mashreq">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/ABSA-Bank-150x150.png" alt="Absa">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/Apexbank-150x150.png" alt="Apex Bank">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/bankmed-logo2-150x150.png" alt="Bankmed">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/NCB-Bank-150x150.png" alt="NCB">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/Al-Andalus-Bank-150x150.png" alt="Al Andalus Bank">
+      <img src="https://www.profinch.com/wp-content/uploads/2024/07/TISA-150x150.png" alt="TISA">
+    </div></div>
+  </div>
+</div>
+
+<section class="stats" id="stats">
+  <span class="beam"></span><span class="beam b2"></span>
+  <div class="wrap">
+    <div class="stat-row">
+      <div class="stat"><div class="v" data-n="12"></div><div class="k">years of simplifying<br>fintech</div></div>
+      <div class="stat"><div class="v" data-n="170"></div><div class="k">clients across banking,<br>insurance and enterprise</div></div>
+      <div class="stat"><div class="v" data-n="60"></div><div class="k">countries served<br>on five continents</div></div>
+      <div class="stat"><div class="v" data-n="650"></div><div class="k">experts in consulting<br>and delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="head rv"><h2>One accountable partner.</h2></div>
+    <div class="svc-grid">
+      <a class="svc rv" href="#" style="--tint:var(--blue-t)">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span>
+        <span class="more">→</span>
+        <h3>Core banking transformation</h3>
+        <p>Greenfield, migration or upgrade on Oracle FLEXCUBE, delivered phase by phase or big-bang.</p>
+      </a>
+      <a class="svc rv d1" href="#" style="--tint:var(--purple-t)">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M3 8v8M21 8v8"/></svg></span>
+        <span class="more">→</span>
+        <h3>Digital banking &amp; payments</h3>
+        <p>Retail and corporate journeys on OBDX, OBPay and open APIs, integrated with any core.</p>
+      </a>
+      <a class="svc rv d2" href="#" style="--tint:var(--red-t)">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg></span>
+        <span class="more">→</span>
+        <h3>Risk, compliance &amp; analytics</h3>
+        <p>AML, KYC, fraud, IFRS 9 and regulatory reporting on OFSAA, across jurisdictions.</p>
+      </a>
+      <a class="svc rv" href="#" style="--tint:var(--purple-t)">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0118 0z"/><path d="M12 12v6.5a2.5 2.5 0 01-5 0"/></svg></span>
+        <span class="more">→</span>
+        <h3>Insurance platforms</h3>
+        <p>Life, health, P&amp;C and motor on one policy platform, from new business to claims.</p>
+      </a>
+      <a class="svc rv d1" href="#" style="--tint:var(--red-t)">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 00.6-8 6 6 0 00-11.6 1.6A3.3 3.3 0 007 18.5z"/></svg></span>
+        <span class="more">→</span>
+        <h3>Oracle Cloud for the enterprise</h3>
+        <p>Finance, EPM, supply chain and HCM on Oracle Fusion, with ready accelerators.</p>
+      </a>
+      <a class="svc rv d2" href="#" style="--tint:var(--blue-t)">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"/></svg></span>
+        <span class="more">→</span>
+        <h3>Infrastructure &amp; managed services</h3>
+        <p>Cloud, disaster recovery, DBA and round-the-clock support that keeps the bank running.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec firsts" id="firsts">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Where others follow, we were first.</h2>
+      <p>New markets, new versions, new regulators. When a bank needs something done for the first time, it tends to call Profinch.</p>
+    </div>
+    <div class="globe-grid">
+      <div class="globe-wrap"><div class="halo"></div><canvas id="globe" aria-label="Globe with Profinch firsts"></canvas></div>
+      <div class="firsts-list rv d1" id="firsts-list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec people">
+  <div class="wrap">
+    <div class="people-grid">
+      <div class="people-text rv">
+        <h2>650+ experts. One formation.</h2>
+        <p class="lede">A murmuration has no leader. Thousands of finches read each other and turn as one. That's how our teams move through a programme: deep specialists, in sync, changing direction without losing shape.</p>
+      </div>
+      <div class="name-cards">
+        <div class="name-card rv" style="--c:var(--blue);--t:var(--blue-t)"><span class="word">Pro</span><p><b>Expertise &amp; professionalism</b>The pillars that hold the organisation together, on every programme.</p></div>
+        <div class="name-card rv d1" style="--c:var(--red);--t:var(--red-t)"><span class="word">Finch</span><p><b>Agility &amp; flow</b>A colourful songbird: fast, streamlined, and never flying alone.</p></div>
+      </div>
+    </div>
+    <div class="team-row rv">
+      <div style="--c:var(--blue)"><b>450+</b><span>people in delivery, on site and offshore</span></div>
+      <div style="--c:var(--purple)"><b>200+</b><span>FLEXCUBE experts</span></div>
+      <div style="--c:var(--red)"><b>100+</b><span>digital banking experts</span></div>
+      <div style="--c:#0F5E9C"><b>50+</b><span>risk &amp; compliance specialists</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cases" id="cases">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>From Tier I banks to day-one challengers.</h2>
+      <p>Programmes that changed how institutions serve millions of customers.</p>
+    </div>
+    <div class="case-row">
+      <a class="case rv" href="#"><div class="art"><canvas data-seed="1"></canvas><span class="tag"><img src="https://flagcdn.com/w40/ae.png" alt="">UAE</span></div><div class="body"><span class="client">Mashreq</span><h3>Corporate and digital banking rebuilt for the oldest private bank in the UAE</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+      <a class="case rv d1" href="#"><div class="art"><canvas data-seed="2"></canvas><span class="tag"><img src="https://flagcdn.com/w40/kw.png" alt="">Kuwait</span></div><div class="body"><span class="client">Gulf Bank</span><h3>One omni-channel front for retail and corporate customers</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+      <a class="case rv d2" href="#"><div class="art"><canvas data-seed="3"></canvas><span class="tag"><img src="https://flagcdn.com/w40/gb.png" alt="">United Kingdom</span></div><div class="body"><span class="client">W1TTY</span><h3>Containerised core banking on hybrid AWS + OCI cloud</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+      <a class="case rv d3" href="#"><div class="art"><canvas data-seed="4"></canvas><span class="tag"><img src="https://flagcdn.com/w40/tz.png" alt="">Tanzania</span></div><div class="body"><span class="client">NMB Bank</span><h3>Live on Oracle FLEXCUBE 14.7, the latest core release</h3><span class="rm">Read the story <span class="arr">→</span></span></div></a>
+    </div>
+    <div class="foot-link rv"><a class="btn btn-line" href="#">All client stories <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Trusted advisors, in their words.</h2>
+    </div>
+    <div class="quotes">
+      <div class="q rv">
+        <span class="mark c-blue">“</span>
+        <blockquote>Profinch's deep domain expertise and implementation prowess will be critical in transforming our corporate and digital banking landscape.</blockquote>
+        <div class="who"><img src="https://www.profinch.com/wp-content/uploads/2024/08/Website_Client-Testimonials_Logos_Mashreq-150x150.png" alt="Mashreq"><div><b>Mohamed Abdel Hamid Abdel-Razek</b><span>Group Head of Technology, Transformation &amp; Information, Mashreq</span></div></div>
+      </div>
+      <div class="q rv d1">
+        <span class="mark c-purple">“</span>
+        <blockquote>Very professional and diligent in their efforts to ensure a smooth and timely go-live.</blockquote>
+        <div class="who"><img src="https://www.profinch.com/wp-content/uploads/2024/07/Apexbank-150x150.png" alt="Apex Bank"><div><b>Bakhrom Numonov</b><span>Chairman of the Board, Apex Bank, Uzbekistan</span></div></div>
+      </div>
+      <div class="q rv d2">
+        <span class="mark c-red">“</span>
+        <blockquote>We decided on Profinch and haven't looked back. The team is enthusiastic, innovative and determined to support.</blockquote>
+        <div class="who"><span class="av">OB</span><div><b>Bakhtovar Yusufi</b><span>Deputy CIO, Orienbank, Tajikistan</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec video-sec">
+  <div class="wrap">
+    <div class="video rv">
+      <div class="txt">
+        <small><i></i>Client story · video</small>
+        <h3>“They worked like part of our own team, from design to go-live.”</h3>
+        <div class="who"><span class="av">CB</span><div>Chief Information Officer<span>Client bank · Africa</span></div></div>
+      </div>
+      <div class="thumb" role="button" tabindex="0" aria-label="Play client video">
+        <img src="img/testimonial.jpg" alt="">
+        <div class="shade"></div>
+        <span class="dur">2:14</span>
+        <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="news" style="background:var(--grey)">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>News &amp; insights.</h2>
+      <a class="btn btn-line" href="https://www.profinch.com/newsroom/">Visit the newsroom <span class="arr">→</span></a>
+    </div>
+    <div class="news-grid">
+      <a class="news rv" href="https://www.profinch.com/newsroom/uzbekistans-first-islamic-banking-licence-open-bank/"><div class="ph"><img src="img/news-1.jpg" alt=""></div><div class="body"><div class="meta"><b>Customer</b>29 Oct</div><h3>Uzbekistan's first Islamic banking licence: Profinch supports Open Bank</h3><span class="rm">Read more <span class="arr">→</span></span></div></a>
+      <a class="news rv d1" href="https://www.profinch.com/newsroom/salmon-bank-philippines-bsp-regulatory-reporting-efficiency/"><div class="ph"><img src="img/news-2.jpg" alt=""></div><div class="body"><div class="meta"><b>Customer</b>11 Nov</div><h3>Salmon Bank Philippines enhances BSP regulatory reporting efficiency</h3><span class="rm">Read more <span class="arr">→</span></span></div></a>
+      <a class="news rv d2" href="https://www.profinch.com/newsroom/profinch-executive-forum-with-ethiopian/"><div class="ph"><img src="img/news-3.jpg" alt=""></div><div class="body"><div class="meta"><b>Event</b>20 Nov</div><h3>Profinch Executive Forum with Ethiopian banking leaders</h3><span class="rm">Read more <span class="arr">→</span></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <canvas class="waves" id="waves2" aria-hidden="true"></canvas>
+  <div class="wrap rv">
+    <h2>Planning your next transformation? Let's map the route.</h2>
+    <p>A complimentary consultation with the people who take banks live, every time.</p>
+    <a class="btn btn-white" href="#">Talk to an expert <span class="arr">→</span></a>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="wrap rv">
+    <div><h3>Insights for banking leaders.</h3><p>Go-lives, regulation and what's next in Oracle banking. Once a month, no noise.</p></div>
+    <div>
+      <form class="nl-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+        <input type="email" placeholder="Work email" aria-label="Work email" required>
+        <button class="btn btn-blue" type="submit">Subscribe</button>
+      </form>
+      <div class="nl-note">You can unsubscribe at any time.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand"><img src="https://www.profinch.com/wp-content/uploads/2022/02/black_logo-1.png" alt="Profinch" style="height:26px;width:auto"><p>Building Adaptable Enterprise for banks, insurers and enterprises worldwide.</p></div>
+      <div><h4>Consulting</h4><ul><li><a href="#">Core banking</a></li><li><a href="#">Digital banking</a></li><li><a href="#">Risk &amp; compliance</a></li><li><a href="#">Insurance</a></li><li><a href="#">Oracle Cloud</a></li></ul></div>
+      <div><h4>Platform</h4><ul><li><a href="#">Atumverse</a></li><li><a href="#">Regulatory reporting</a></li><li><a href="#">Enterprise AI</a></li><li><a href="#">Data &amp; analytics</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Clients</a></li><li><a href="#">Careers</a></li><li><a href="#">Newsroom</a></li><li><a href="#">Partners</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#">Client stories</a></li><li><a href="#">Blogs</a></li><li><a href="#">Whitepapers</a></li><li><a href="#">Webinars</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Profinch Solutions</span><div class="offices"><span><i></i>India</span><span><i></i>UAE</span><span><i></i>Singapore</span></div></div>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STOPS = [[30,123,196],[123,62,165],[224,50,60]];
+
+/* Flight lines: two ribbons of fine lines that twist and cross, like the paths
+   of a murmuration. Lines drift forward slowly; a few "finches" travel along them;
+   the ribbon swells gently where the cursor is. */
+function flightLines(canvas, cfg){
+  const o = Object.assign({dark:false, lines:72, birds:0}, cfg);
+  const ctx = canvas.getContext('2d');
+  const pal = o.dark
+    ? [[93,169,233],[176,111,208],[255,107,115]]
+    : [[30,123,196],[132,62,170],[224,50,60]];
+  let W,H,R,t=Math.random()*20,visible=true,mx=-1,mInf=0,birds=[];
+  function size(){
+    const dpr=Math.min(devicePixelRatio||1,2), r=canvas.getBoundingClientRect(); W=r.width; H=r.height;
+    canvas.width=W*dpr; canvas.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    R = (W<700 && o.mobile) ? o.mobile : o.ribbons;
+    birds = Array.from({length: W<700 ? Math.round(o.birds*.5) : o.birds},()=>({r:Math.random()<.5?0:1, s:Math.random()*2-1, x:Math.random(), v:.0009+Math.random()*.0012}));
+  }
+  function yAt(rb,s,x,i){
+    const c = H*(rb.y0+(rb.y1-rb.y0)*x) + Math.sin(x*Math.PI*1.25 + t*.32 + rb.ph)*H*rb.amp;
+    let w = H*rb.th*Math.sin(Math.PI*Math.min(1,Math.max(0,x*1.04)))*Math.cos(x*3.3 - t*.22 + rb.ph);
+    if(mInf>.01){ const d=(x*W-mx)/(W*.14); w*=1+.45*mInf*Math.exp(-d*d); }
+    return c + s*w + Math.sin(x*10 + t*.9 + i*.21)*1.6;
+  }
+  function grad(rev){
+    const g=ctx.createLinearGradient(0,0,W,0), p=rev?[pal[2],pal[1],pal[0]]:pal, f=W<700?0:(o.fade||0);
+    const c=(k,a)=>`rgba(${p[k][0]},${p[k][1]},${p[k][2]},${a})`;
+    g.addColorStop(0,c(0,0)); g.addColorStop(Math.min(.9,f+.02),c(0,0)); g.addColorStop(Math.min(.95,f+.22),c(0,1));
+    g.addColorStop(Math.min(.97,f+.5*(1-f)),c(1,1)); g.addColorStop(.92,c(2,1)); g.addColorStop(1,c(2,.15));
+    return g;
+  }
+  function draw(){
+    t += .0075;
+    mInf += ((mx>=0?1:0)-mInf)*.04;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation = o.dark ? 'lighter' : 'source-over';
+    const SEG = W<700 ? 70 : 130;
+    R.forEach((rb,ri)=>{
+      ctx.strokeStyle = grad(rb.rev);
+      ctx.lineWidth = o.dark?1:1.15;
+      for(let i=0;i<o.lines;i++){
+        const s=i/(o.lines-1)*2-1;
+        ctx.globalAlpha = (o.dark?.5:.62)*(.35+.65*Math.pow(Math.abs(s),.7));
+        ctx.beginPath();
+        for(let k=0;k<=SEG;k++){ const x=k/SEG, y=yAt(rb,s,x,i); k?ctx.lineTo(x*W,y):ctx.moveTo(0,y); }
+        ctx.stroke();
+      }
+    });
+    // finches flying along the lines
+    ctx.globalAlpha=1;
+    for(const b of birds){
+      if(!reduce) b.x += b.v; if(b.x>1) {b.x=0; b.s=Math.random()*2-1;}
+      const rb=R[b.r % R.length]; if(b.x < (o.fade||0)+.05) continue;
+      const i=Math.round((b.s+1)/2*(o.lines-1));
+      const x=b.x*W, y=yAt(rb,b.s,b.x,i), y2=yAt(rb,b.s,b.x-.006,i), x2=(b.x-.006)*W;
+      const dx=x-x2, dy=y-y2, l=Math.hypot(dx,dy)||1;
+      ctx.strokeStyle = o.dark ? 'rgba(255,255,255,.95)' : 'rgba(11,24,40,.85)';
+      ctx.lineWidth=2; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-dx/l*9,y-dy/l*9); ctx.stroke();
+    }
+    ctx.globalCompositeOperation='source-over';
+  }
+  function loop(){ if(visible) draw(); requestAnimationFrame(loop); }
+  size(); addEventListener('resize',size);
+  const host=canvas.parentElement;
+  host.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect(); mx=e.clientX-r.left;});
+  host.addEventListener('pointerleave',()=>{mx=-1});
+  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(canvas);
+  if(reduce) draw(); else loop();
+}
+flightLines(document.getElementById('waves'),{
+  fade:.3,
+  ribbons:[{y0:1.05,y1:.22,amp:.06,th:.17,ph:0,rev:false},{y0:.6,y1:.86,amp:.07,th:.12,ph:2.2,rev:true}],
+  mobile:[{y0:.34,y1:.06,amp:.03,th:.08,ph:0,rev:false},{y0:.14,y1:.3,amp:.03,th:.06,ph:2.2,rev:true}]
+});
+flightLines(document.getElementById('waves2'),{dark:true, fade:.46, lines:56,
+  ribbons:[{y0:1.0,y1:.18,amp:.07,th:.2,ph:1,rev:false},{y0:.52,y1:.9,amp:.07,th:.13,ph:3,rev:true}],
+  mobile:[{y0:.32,y1:.05,amp:.03,th:.08,ph:1,rev:false},{y0:.12,y1:.28,amp:.03,th:.06,ph:3,rev:true}]
+});
+
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>20),{passive:true});
+const tr=document.getElementById('track'); tr.innerHTML += tr.innerHTML;
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* Stats: odometer digits roll into place, beams sweep the hairlines (Stripe-like) */
+document.querySelectorAll('.stat .v').forEach(v=>{
+  const n=v.dataset.n; v.innerHTML='';
+  [...n].forEach(()=>{ const dg=document.createElement('span'); dg.className='dg';
+    const st=document.createElement('span'); st.className='strip';
+    let h=''; for(let r=0;r<3;r++) for(let d=0;d<10;d++) h+=`<span>${d}</span>`; st.innerHTML=h; dg.appendChild(st); v.appendChild(dg); });
+  v.insertAdjacentHTML('beforeend','<span class="plus">+</span>');
+});
+const statsEl=document.getElementById('stats');
+new IntersectionObserver((es,obs)=>{ if(!es[0].isIntersecting) return; obs.disconnect();
+  statsEl.classList.add('go');
+  statsEl.querySelectorAll('.stat').forEach((stat,si)=>{
+    const v=stat.querySelector('.v'), n=v.dataset.n;
+    v.querySelectorAll('.strip').forEach((st,k)=>{
+      const d=+n[k], row=20+d; // land in the third cycle so each digit spins
+      st.style.transitionDelay=(reduce?0:si*.12+k*.08)+'s';
+      st.style.transitionDuration=reduce?'0s':'';
+      st.style.transform=`translateY(-${row}em)`;
+    });
+    const pl=v.querySelector('.plus'); pl.style.transitionDelay=(si*.12+1.2)+'s';
+  });
+},{threshold:.4}).observe(statsEl);
+
+/* light gradient art with a flight line for case cards */
+function cardArt(cv){
+  const seed=+cv.dataset.seed;
+  const r=cv.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2), w=r.width, h=r.height; if(!w) return;
+  cv.width=w*dpr; cv.height=h*dpr; const c=cv.getContext('2d'); c.scale(dpr,dpr);
+  let s=seed*7919; const rnd=()=>{s=(s*9301+49297)%233280; return s/233280};
+  c.fillStyle='#EEF2F7'; c.fillRect(0,0,w,h);
+  const order=[[0,1,2],[2,1,0],[1,0,2],[0,2,1],[1,2,0]][seed%5];
+  order.forEach(k=>{
+    const [R,G,B]=STOPS[k]; const x=w*(.1+rnd()*.85), y=h*(.05+rnd()*.95), rad=w*(.45+rnd()*.35);
+    const g=c.createRadialGradient(x,y,0,x,y,rad); g.addColorStop(0,`rgba(${R},${G},${B},.55)`); g.addColorStop(1,`rgba(${R},${G},${B},0)`);
+    c.fillStyle=g; c.fillRect(0,0,w,h);
+  });
+  const y0=h*(.35+rnd()*.3), amp=h*(.12+rnd()*.1), ph=rnd()*6, th=h*.16;
+  for(let i=0;i<26;i++){
+    const sgn=i/25*2-1; c.beginPath();
+    for(let k=0;k<=60;k++){ const x=k/60, y=y0+Math.sin(x*4+ph)*amp+sgn*th*Math.cos(x*3+ph)*Math.sin(Math.PI*x); k?c.lineTo(x*w,y):c.moveTo(0,y); }
+    c.strokeStyle=`rgba(255,255,255,${.35+.5*Math.abs(sgn)})`; c.lineWidth=1; c.stroke();
+  }
+}
+const drawArt=()=>document.querySelectorAll('.case canvas').forEach(cardArt);
+drawArt(); addEventListener('resize',drawArt);
+
+/* Globe: dotted land, flight arcs from delivery hubs to "firsts" */
+const hubs={blr:[77.6,12.97],dxb:[55.3,25.2],sin:[103.8,1.35]};
+const FIRSTS=[
+  {c:'Saudi Arabia',y:'2024',t:'First partner-led OFSAA implementation in the Kingdom.',p:[46.7,24.7],h:'blr'},
+  {c:'Nigeria',y:'2023',t:'First multi-country OFSAA rollout, across 10+ countries for one bank.',p:[7.4,9.1],h:'dxb'},
+  {c:'Tunisia',y:'2022',t:'First core and digital transformation in Francophone North Africa.',p:[10.2,36.8],h:'dxb'},
+  {c:'Uzbekistan',y:'Core banking',t:'First Oracle FLEXCUBE core banking implementation in the country.',p:[69.2,41.3],h:'blr'},
+  {c:'United Kingdom',y:'2021',t:'First Oracle implementation on hybrid AWS + OCI cloud.',p:[-0.1,51.5],h:'dxb'},
+];
+const list=document.getElementById('firsts-list');
+FIRSTS.forEach((f,i)=>{
+  const d=document.createElement('div'); d.className='first'; d.style.setProperty('--c',['#5DA9E9','#B06FD0','#FF6B73'][i%3]);
+  d.innerHTML=`<div class="row1"><span class="country">${f.c}</span><span class="yr">${f.y}</span></div><p>${f.t}</p><span class="bar"></span>`;
+  d.onclick=()=>selectFirst(i,true); list.appendChild(d);
+});
+let sel=0, selT=performance.now(), autoTimer;
+function selectFirst(i,user){
+  sel=i; selT=performance.now();
+  [...list.children].forEach((el,k)=>{el.classList.remove('on'); if(k===i){void el.offsetWidth; el.classList.add('on')}});
+  clearTimeout(autoTimer); if(!reduce) autoTimer=setTimeout(()=>selectFirst((sel+1)%FIRSTS.length),user?9000:5000);
+}
+selectFirst(0);
+
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/+esm'),
+  import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json').then(r=>r.json())
+]).then(([geo,topo,world])=>{
+  const land=topo.feature(world,world.objects.land);
+  const dots=[];
+  for(let lat=-56;lat<=78;lat+=2.6){
+    const st=2.6/Math.max(.25,Math.cos(lat*Math.PI/180));
+    for(let lon=-180;lon<180;lon+=st){ if(geo.geoContains(land,[lon,lat])) dots.push([lon,lat]); }
+  }
+  const cv=document.getElementById('globe'), c=cv.getContext('2d');
+  let S=0, rot=[-45,-20], drag=null, lastSel=-1, target=null, visible=true;
+  const proj=geo.geoOrthographic().clipAngle(90).precision(.5);
+  function size(){const r=cv.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2); S=r.width; cv.width=S*dpr; cv.height=S*dpr; c.setTransform(dpr,0,0,dpr,0,0); proj.scale(S*.47).translate([S/2,S/2]);}
+  size(); addEventListener('resize',size);
+  const path=geo.geoPath(proj,c);
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,r:rot.slice()}; cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return; rot=[drag.r[0]+(e.clientX-drag.x)*.35, Math.max(-60,Math.min(60,drag.r[1]-(e.clientY-drag.y)*.35))]; target=null;});
+  cv.addEventListener('pointerup',()=>drag=null);
+  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!visible||!S) return;
+    const f=FIRSTS[sel];
+    if(sel!==lastSel){ lastSel=sel; const h=hubs[f.h]; target=[-(f.p[0]*.6+h[0]*.4), -Math.max(-25,Math.min(38,f.p[1]*.6+h[1]*.4))]; }
+    if(target && !drag){ rot[0]+=(target[0]-rot[0])*.045; rot[1]+=(target[1]-rot[1])*.045; }
+    proj.rotate(rot);
+    c.clearRect(0,0,S,S);
+    const R=proj.scale(), g=c.createRadialGradient(S*.38,S*.3,R*.05,S/2,S/2,R);
+    g.addColorStop(0,'rgba(255,255,255,.10)'); g.addColorStop(.6,'rgba(93,169,233,.05)'); g.addColorStop(1,'rgba(93,169,233,.16)');
+    c.beginPath(); path({type:'Sphere'}); c.fillStyle=g; c.fill();
+    c.strokeStyle='rgba(255,255,255,.16)'; c.lineWidth=1; c.stroke();
+    const center=[-rot[0],-rot[1]];
+    for(const d of dots){
+      const dist=geo.geoDistance(d,center); if(dist>1.57) continue;
+      const [x,y]=proj(d), a=Math.cos(dist);
+      c.fillStyle=`rgba(214,228,245,${.08+.5*a})`;
+      c.beginPath(); c.arc(x,y,1.6+a*1.1,0,6.283); c.fill();
+    }
+    const prog=Math.min(1,(now-selT)/1500), ease=1-Math.pow(1-prog,3);
+    FIRSTS.forEach((ff,i)=>{
+      const h=hubs[ff.h], interp=geo.geoInterpolate(h,ff.p), span=geo.geoDistance(h,ff.p);
+      const N=70, upto = i===sel ? Math.max(2,Math.round(N*ease)) : N;
+      c.beginPath(); let started=false, last=null;
+      for(let k=0;k<=upto;k++){
+        const p=interp(k/N);
+        if(geo.geoDistance(p,center)>1.57){started=false;continue}
+        const [x,y]=proj(p), lift=1+Math.sin(Math.PI*k/N)*.16*Math.min(1,span/.9);
+        const X=S/2+(x-S/2)*lift, Y=S/2+(y-S/2)*lift; last=[X,Y];
+        started? c.lineTo(X,Y) : (c.moveTo(X,Y),started=true);
+      }
+      if(i===sel){ const lg=c.createLinearGradient(S*.1,S*.9,S*.9,S*.1); lg.addColorStop(0,'#5DA9E9'); lg.addColorStop(.5,'#B06FD0'); lg.addColorStop(1,'#FF6B73'); c.strokeStyle=lg; c.lineWidth=3.4; c.stroke();
+        if(last && prog<1){ c.beginPath(); c.arc(last[0],last[1],4,0,6.283); c.fillStyle='#fff'; c.fill(); } }
+      else { c.strokeStyle='rgba(93,169,233,.35)'; c.lineWidth=1.5; c.stroke(); }
+    });
+    const mark=(p,col,r,ring)=>{ if(geo.geoDistance(p,center)>1.5) return; const [x,y]=proj(p);
+      if(ring){ const pr=(now/1500)%1; c.beginPath(); c.arc(x,y,r+pr*26,0,6.283); c.strokeStyle=`rgba(255,107,115,${(1-pr)*.9})`; c.lineWidth=1.6; c.stroke(); }
+      c.beginPath(); c.arc(x,y,r,0,6.283); c.fillStyle=col; c.fill(); };
+    Object.values(hubs).forEach(h=>mark(h,'#FFFFFF',8.5));
+    FIRSTS.forEach((ff,i)=>{ if(i===sel && prog<.9) return; mark(ff.p, i===sel?'#FF6B73':'#5DA9E9', i===sel?13:9, i===sel); });
+  }
+  requestAnimationFrame(frame);
+}).catch(err=>console.warn('globe failed',err));
+</script>
+</body>
+</html>
